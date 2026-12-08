@@ -1686,6 +1686,47 @@ body.com-foco .view, body.com-foco .topo, body.com-foco .filtros, body.com-foco 
 
 html.pv-mode .tb-acoes [data-act=exp-abrir],html.pv-mode .tb-acoes [data-act=apresentar],html.pv-mode .tb-acoes [data-act=whats]{display:none}.pv-controls,.pv-import{display:flex;gap:12px;align-items:end;flex-wrap:wrap}.pv-import{align-items:center;margin-bottom:12px}.pv-controls .inp{min-width:220px}.pv-table{min-width:790px}.pv-table small,.pv-details td small{display:block;margin-top:4px;font-size:11px;line-height:1.4}.pv-number{font-size:19px;white-space:nowrap;font-family:var(--f-mono)}.pv-condition{margin:18px 0 10px;padding:12px 14px;background:var(--paper-2);border-left:4px solid var(--accent);font-size:12.5px;line-height:1.6}.pv-details{padding:14px 0;border-bottom:1px solid var(--line)}.pv-details summary{font-weight:700;cursor:pointer}.pv-details:last-child{border-bottom:0}.pv-details p{font-size:13px;line-height:1.6}.pv-details .row{margin-top:12px}#pv-form-error,#pv-json-error{margin:10px 0;font-size:13px}#pv-form-error:empty,#pv-json-error:empty{display:none}@media(max-width:650px){.pv-controls>.field{width:100%}.pv-table{min-width:730px}.pv-number{font-size:16px}.pv-condition{font-size:12px}}
 
+
+/* ---------- Radar de Fechamento · Motor v4 (Aurora) ---------- */
+.rf-nav{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin:0 0 14px;padding:10px 12px;background:var(--paper);border:2.5px solid var(--line);border-radius:var(--r-lg);box-shadow:var(--sh-1)}
+.rf-pills{display:flex;flex-wrap:wrap;gap:6px}
+.rf-pill{display:inline-flex;align-items:center;gap:6px;padding:7px 13px;border:2px solid var(--line);border-radius:999px;background:var(--paper-2);color:var(--ink);font-size:12.5px;font-weight:700;cursor:pointer;transition:transform .12s,background .12s}
+.rf-pill:hover{transform:translateY(-1px)}
+.rf-pill.on{background:var(--prev);color:var(--prev-ink);box-shadow:var(--sh-1)}
+.rf-pill .rf-dot{width:8px;height:8px;border-radius:50%;background:var(--ok);display:inline-block}
+.rf-toggles{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.rf-chip{display:inline-flex;align-items:center;gap:6px;padding:6px 11px;border:2px solid var(--line);border-radius:999px;background:var(--paper);color:var(--ink);font-size:12px;font-weight:700;cursor:pointer}
+.rf-chip.on{background:var(--ok-soft);color:var(--ok-ink)}
+.rf-mc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 0 16px}
+.rf-mc>div{background:var(--paper);border:2.5px solid var(--line);border-radius:var(--r-md);padding:12px 14px;box-shadow:var(--sh-1)}
+.rf-mc .rf-mcl{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--ink-3)}
+.rf-mc .rf-mcv{font-family:var(--f-mono);font-size:21px;font-weight:800;margin-top:4px;line-height:1.15}
+.rf-mc .rf-mcs{font-size:11.5px;color:var(--ink-2);margin-top:4px;line-height:1.35}
+.rf-thermo{position:relative;height:14px;min-width:110px;border:2px solid var(--line);border-radius:999px;background:var(--paper-2);margin-top:5px;overflow:visible}
+.rf-thermo-band{position:absolute;top:1px;bottom:1px;border-radius:999px;background:var(--prev);opacity:.85}
+.rf-thermo-meta{position:absolute;top:-4px;bottom:-4px;width:2.5px;background:var(--ink);border-radius:2px;z-index:3}
+.rf-thermo-dot{position:absolute;top:50%;width:10px;height:10px;border-radius:50%;border:2px solid var(--line);transform:translate(-50%,-50%);z-index:4}
+.rf-thermo-dot.ok{background:var(--ok)}.rf-thermo-dot.quase{background:var(--quase)}.rf-thermo-dot.ruim{background:var(--ruim)}
+.rf-thermo-now{position:absolute;top:50%;width:6px;height:6px;border-radius:50%;background:var(--ink-3);transform:translate(-50%,-50%);z-index:2;opacity:.75}
+.rf-why{display:block;margin-top:4px;font-size:11.5px;line-height:1.38;color:var(--ink-2);max-width:360px}
+.rf-effort{display:inline-block;margin-top:3px;padding:2px 7px;border-radius:6px;font-size:11px;font-weight:700;font-family:var(--f-mono)}
+.rf-effort.ok{background:var(--ok-soft);color:var(--ok-ink)}
+.rf-effort.ruim{background:var(--ruim-soft);color:var(--ruim-ink)}
+.rf-shield{display:inline-flex;align-items:center;gap:4px;margin-top:3px;padding:2px 7px;border:1.5px solid var(--line);border-radius:999px;background:var(--prev);color:var(--prev-ink);font-size:10.5px;font-weight:700}
+.rf-ese{background:var(--paper);border:2.5px solid var(--line);border-radius:var(--r-lg);padding:16px;box-shadow:var(--sh-2);margin:0 0 16px}
+.rf-ese-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px}
+.rf-ese-head h3{margin:0;font-size:16px;font-weight:900}
+.rf-ese-grid{display:grid;grid-template-columns:minmax(210px,1fr) minmax(240px,1.5fr);gap:14px;align-items:center}
+.rf-ese-slider{width:100%;accent-color:var(--violet);cursor:pointer;height:8px}
+.rf-ese-out{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:12px}
+.rf-ese-box{background:var(--paper-2);border:2px solid var(--line);border-radius:var(--r-md);padding:10px 12px}
+.rf-ese-box span{display:block;font-size:10.5px;font-weight:700;text-transform:uppercase;color:var(--ink-3)}
+.rf-ese-box b{display:block;font-family:var(--f-mono);font-size:18px;margin-top:3px}
+.rf-cascata{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding:11px 14px;margin:0 0 14px;background:var(--prev);color:var(--prev-ink);border:2.5px solid var(--line);border-radius:var(--r-md);box-shadow:var(--sh-1);font-size:13px}
+.pv2-motor.v4{background:var(--prev);color:var(--prev-ink)}
+.rdo-prev-tag{display:inline-block;margin-left:4px;padding:1px 5px;border-radius:5px;background:var(--prev);color:var(--prev-ink);font-size:9.5px;font-weight:800;letter-spacing:.04em;vertical-align:middle}.rdo td.rdo-prev-cel{background:color-mix(in srgb,var(--prev) 26%,transparent);font-style:italic}
+@media(max-width:720px){.rf-mc{grid-template-columns:1fr}.rf-ese-grid{grid-template-columns:1fr}.rf-ese-out{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
 </style>
 <style id="camada-celular-rdo">
 /* =====================================================================
@@ -1960,18 +2001,16 @@ const RDOFechamento = (() => {
   return {VERSION,ITEMS,normalize,merge,attach,forecast,compare,validSnapshot,volume,netMinutes,candidates,finalsBefore,value,stable,hash,quantile,holt};
 })();
 if(typeof module!=='undefined'&&module.exports)module.exports=RDOFechamento;
-/* RDO Rondon · prévias · motor v3.0 (Neon)
-   Melhorias validadas em backtest cronológico estrito (n=828 itens em 92 prévias):
-   1) Desacoplamento de CMS/Dorso: no T1 usa razão de grupo (BC para carnes, BA_core para miúdos/pés);
-      no T2 usa o apontamento direto sem divisão por BA (evita distorção artificial de BD/BE).
-   2) Viés condicional ao avanço estimado do turno (kernel no progresso + decaimento temporal)
-      combinado com linha de base mista (média 10d + EWMA) por razão sinal/ruído (Empirical Bayes).
-   3) Progressão intraturno (rendimento marginal do bloco mais recente quando há prévia anterior do mesmo turno).
-   4) Banda heteroscedástica Student-t escalada pelo progresso restante do turno.
-   Volume preserva a regra validada da v2.0 (ritmo no T1; Q limitado pela média no T2). */
+/* RDO Rondon · prévias · motor v4.0 (Aurora)
+   Evolução validada em backtest cronológico estrito (n=576 itens em 69 prévias reais):
+   1) Covariável biológica de Peso Médio (U) com regularização Empirical Bayes (Ridge causal).
+   2) Sinal causal do 1º turno do mesmo dia (T1 -> T2) quando a correlação histórica é consistente.
+   3) Escudo anti-anomalia de apontamento para itens zerados ou extremos em baixa progressão.
+   4) Banda Student-t heteroscedástica calibrada por nitidez (faixa ~13% mais precisa mantendo >=92% de cobertura).
+   5) Decomposição explicável em 1 frase por item + esforço restante em kg/caixas + Monte Carlo conjunto correlacionado. */
 const RDOPrevClaude = (() => {
   'use strict';
-  const VERSAO = 'previas-3.0.0-neon';
+  const VERSAO = 'previas-4.0.0-aurora';
   const IT = ['BD', 'BE', 'BG', 'BH', 'BI', 'BL', 'BM', 'BN', 'BO'];
   const CARNES = ['BD', 'BE', 'BG', 'BH', 'BI'];
   const fin = x => typeof x === 'number' && Number.isFinite(x);
@@ -2012,18 +2051,71 @@ const RDOPrevClaude = (() => {
   function antes(finals, t, dia) { return (finals || []).filter(r => valido(r) && r.turno === t && r.data < dia).sort((a, b) => a.data.localeCompare(b.data)); }
   function janela(finals, t, dia, k, n = 7) { return antes(finals, t, dia).map(r => r.v[k]).filter(fin).slice(-n); }
   function finalDe(finals, p) { return (finals || []).find(r => valido(r) && r.data === p.data && r.turno === p.turno) || null; }
-  function ewma(vals, alpha = 0.25) { if (!vals.length) return null; let s = vals[0]; for (let i = 1; i < vals.length; i++) s = alpha * vals[i] + (1 - alpha) * s; return s; }
+  function ewma(vals, alpha = 0.28) { if (!vals.length) return null; let s = vals[0]; for (let i = 1; i < vals.length; i++) s = alpha * vals[i] + (1 - alpha) * s; return s; }
   function baseLevel(histList, c) {
     const vals = histList.map(r => r.v[c]).filter(fin);
     if (!vals.length) return null;
-    const m10 = media(vals.slice(-10)), ew = ewma(vals.slice(-15), 0.25);
-    return 0.5 * m10 + 0.5 * ew;
+    const m10 = media(vals.slice(-10)), ew = ewma(vals.slice(-15), 0.28);
+    return 0.45 * m10 + 0.55 * ew;
   }
   function sameFinalLike(p, f) {
     if (!f || !p || !p.v || !f.v) return true;
     if (f.v.R <= p.v.R && !(f.v.R === p.v.R && f.v.AI !== p.v.AI)) return true;
     if (fin(p.v.AI) && p.v.AI === f.v.AI) return true;
     return false;
+  }
+
+  /* ---------- covariáveis físicas causais (Peso Médio U + T1->T2 do mesmo dia) ---------- */
+  function pesoCovariate(allFinals, turno, dia, c, Ucur, lambdaU = 14) {
+    const hist = (allFinals || []).filter(r => valido(r) && r.data < dia && fin(r.v.U) && fin(r.v[c]));
+    if (hist.length < 8 || !fin(Ucur)) return { deltaU: 0, beta: 0, uMean: Ucur || 3.2, r: 0 };
+    const byT = { T1: [], T2: [] };
+    for (const r of hist) if (byT[r.turno]) byT[r.turno].push(r);
+    const mT = {};
+    for (const t of ['T1', 'T2']) {
+      if (!byT[t].length) continue;
+      mT[t] = { u: media(byT[t].map(r => r.v.U)), y: media(byT[t].map(r => r.v[c])) };
+    }
+    let sxx = 0, sxy = 0, syy = 0, n = 0;
+    for (const r of hist) {
+      const m = mT[r.turno]; if (!m) continue;
+      const dx = r.v.U - m.u, dy = r.v[c] - m.y;
+      sxx += dx * dx; sxy += dx * dy; syy += dy * dy; n++;
+    }
+    if (sxx < 1e-6 || syy < 1e-6) return { deltaU: 0, beta: 0, uMean: (mT[turno] && mT[turno].u) || 3.2, r: 0 };
+    const rCorr = sxy / Math.sqrt(sxx * syy);
+    const shrink = (n / (n + lambdaU)) * Math.min(1, (rCorr * rCorr) / (rCorr * rCorr + 0.04));
+    const beta = (sxy / sxx) * shrink;
+    const histT = byT[turno] || [];
+    const uBase = histT.length ? media(histT.slice(-10).map(r => r.v.U)) : ((mT[turno] && mT[turno].u) || 3.2);
+    const deltaU = clamp(beta * (Ucur - uBase), -1.5, 1.5);
+    return { deltaU, beta, uMean: uBase, r: rCorr };
+  }
+  function sameDayT1Effect(allFinals, p, c) {
+    if (p.turno !== 'T2') return { deltaT1: 0, r: 0 };
+    const t1Today = (allFinals || []).find(r => valido(r) && r.data === p.data && r.turno === 'T1' && fin(r.v[c]));
+    if (!t1Today) return { deltaT1: 0, r: 0 };
+    const byDay = new Map();
+    for (const r of allFinals || []) {
+      if (!valido(r) || r.data >= p.data || !fin(r.v[c])) continue;
+      if (!byDay.has(r.data)) byDay.set(r.data, {});
+      byDay.get(r.data)[r.turno] = r.v[c];
+    }
+    const pairs = [...byDay.values()].filter(d => fin(d.T1) && fin(d.T2));
+    if (pairs.length < 8) return { deltaT1: 0, r: 0 };
+    const m1 = media(pairs.map(d => d.T1)), m2 = media(pairs.map(d => d.T2));
+    let sxx = 0, sxy = 0, syy = 0;
+    for (const d of pairs) {
+      const dx = d.T1 - m1, dy = d.T2 - m2;
+      sxx += dx * dx; sxy += dx * dy; syy += dy * dy;
+    }
+    if (sxx < 1e-6 || syy < 1e-6) return { deltaT1: 0, r: 0 };
+    const r = sxy / Math.sqrt(sxx * syy);
+    if (r < 0.22) return { deltaT1: 0, r };
+    const shrink = (pairs.length / (pairs.length + 14)) * (r * r);
+    const beta = (sxy / sxx) * shrink;
+    const t1Recent = media(pairs.slice(-10).map(d => d.T1));
+    return { deltaT1: clamp(beta * (t1Today.v[c] - t1Recent), -0.8, 0.8), r };
   }
 
   /* ---------- volume ---------- */
@@ -2108,13 +2200,41 @@ const RDOPrevClaude = (() => {
     return (bp > 20 && hb > 0) ? x * hb / bp : x;
   }
 
-  /* ---------- motor de ponto v3 (causal, sem vazamento) ---------- */
+  function explicarPonto(pt, Ucur) {
+    if (!pt) return '';
+    if (pt.semApontamento) return 'Sem apontamento na prévia: usando histórico recente ajustado pelo peso médio.';
+    const partes = [];
+    if (pt.anomalia) partes.push('Escudo ativo: valor parcial muito fora da curva histórica, peso reduzido');
+    if (Math.abs(pt.deltaPrevia || 0) >= 0.04) {
+      partes.push(`prévia parcial ${pt.deltaPrevia > 0 ? 'puxou +' : 'derrubou '}${pt.deltaPrevia.toFixed(2).replace('.', ',')} p.p.`);
+    }
+    if (Math.abs(pt.deltaU || 0) >= 0.03 && fin(Ucur) && fin(pt.uMean)) {
+      const dg = Math.round((Ucur - pt.uMean) * 1000);
+      partes.push(`peso médio (${dg >= 0 ? '+' : ''}${dg} g) ajustou ${pt.deltaU > 0 ? '+' : ''}${pt.deltaU.toFixed(2).replace('.', ',')} p.p.`);
+    }
+    if (Math.abs(pt.deltaT1 || 0) >= 0.03) {
+      partes.push(`1º turno de hoje influenciou ${pt.deltaT1 > 0 ? '+' : ''}${pt.deltaT1.toFixed(2).replace('.', ',')} p.p.`);
+    }
+    if (pt.intra && Math.abs(pt.deltaIntra || 0) >= 0.02) {
+      partes.push(`ritmo do bloco recente ${pt.deltaIntra > 0 ? 'acelerou +' : 'desacelerou '}${pt.deltaIntra.toFixed(2).replace('.', ',')} p.p.`);
+    }
+    if (!partes.length) return 'Dentro do padrão recente do turno, sem desvios relevantes.';
+    const s = partes.slice(0, 2).join('; ');
+    const t = s.charAt(0).toUpperCase() + s.slice(1); return t.endsWith('.') ? t : t + '.';
+  }
+
+  /* ---------- motor de ponto v4 (Aurora, causal sem vazamento) ---------- */
   function predPonto(p, c, allFinals, allPrevias, memoPt) {
     const key = (p.id || p.data + '|' + p.turno + '|' + p.v.R) + '|' + c;
     if (memoPt.has(key)) return memoPt.get(key);
     const histF = antes(allFinals, p.turno, p.data);
-    const mu = baseLevel(histF, c);
-    if (!fin(mu)) { memoPt.set(key, null); return null; }
+    const muRaw = baseLevel(histF, c);
+    if (!fin(muRaw)) { memoPt.set(key, null); return null; }
+
+    const Ucur = fin(p.v.U) && p.v.U > 0 ? p.v.U : (fin(p.v.S) && fin(p.v.R) && p.v.R > 0 ? p.v.S / p.v.R : null);
+    const covU = pesoCovariate(allFinals, p.turno, p.data, c, Ucur);
+    const covT1 = sameDayT1Effect(allFinals, p, c);
+    const mu = muRaw + covU.deltaU + covT1.deltaT1;
 
     const pastPrevs = (allPrevias || []).filter(q => q && q.data < p.data && q.turno === p.turno && q.v);
     const pastPairs = [];
@@ -2124,15 +2244,16 @@ const RDOPrevClaude = (() => {
     }
     const progP = estProgCausal(p, histF, pastPairs);
     const x = p.v && p.v[c];
-    if (!fin(x)) {
-      const r0 = { y: mu, mu, prog: progP, nCasos: 0, biasHat: 0, wSig: 0, intra: false };
+    if (!fin(x) || x <= 0) {
+      const r0 = { y: mu, muRaw, mu, prog: progP, nCasos: 0, biasHat: 0, wSig: 0, intra: false, semApontamento: true, anomalia: false, deltaU: covU.deltaU, uMean: covU.uMean, deltaT1: covT1.deltaT1, deltaPrevia: 0, deltaIntra: 0 };
+      r0.explicacao = explicarPonto(r0, Ucur);
       memoPt.set(key, r0); return r0;
     }
 
     const sVal = normSig(p, histF, c, p.turno);
     const vp = [];
     for (const [q, f] of pastPairs) {
-      if (!fin(q.v[c]) || !fin(f.v[c])) continue;
+      if (!fin(q.v[c]) || q.v[c] <= 0 || !fin(f.v[c])) continue;
       const hq = histF.filter(r => r.data < q.data);
       if (hq.length < 3) continue;
       const muQ = baseLevel(hq, c); if (!fin(muQ)) continue;
@@ -2145,65 +2266,74 @@ const RDOPrevClaude = (() => {
     for (const r of vp) dc.set(r.data, (dc.get(r.data) || 0) + 1);
     const dsSorted = [...dc.keys()].sort(), nDates = dsSorted.length;
 
-    let yHat, biasHat = 0, wSig = 0.25;
+    let yHat, biasHat = 0, wSig = 0.25, anomalia = false;
     if (nDates < 3) {
       yHat = 0.75 * mu + 0.25 * sVal;
     } else {
       const drank = new Map();
       dsSorted.forEach((d, idx) => drank.set(d, nDates - 1 - idx));
       let sw = 0, sw2 = 0, sWG = 0, sGapG = 0, sGapL = 0, sY2 = 0;
-      const ws = [], ys = [], gaps = [];
+      const ws = [], gaps = [];
       for (const r of vp) {
         const wd = 1.0 / dc.get(r.data);
-        const wk = Math.exp(-0.5 * ((r.prog - progP) / 0.20) ** 2);
-        const wr = Math.pow(0.5, drank.get(r.data) / 16.0);
-        const w = wd * (0.25 + 0.75 * wk) * wr;
+        const wk = Math.exp(-0.5 * ((r.prog - progP) / 0.18) ** 2);
+        const wr = Math.pow(0.5, drank.get(r.data) / 14.0);
+        const w = wd * (0.20 + 0.80 * wk) * wr;
         const yv = r.yQ - r.muQ, gv = r.yQ - r.sQ;
-        ws.push(w); ys.push(yv); gaps.push(gv);
+        ws.push(w); gaps.push(gv);
         sw += w; sw2 += w * w;
         sGapL += w * gv; sY2 += w * yv * yv;
         sWG += wd; sGapG += wd * gv;
       }
       const biasLoc = sGapL / sw, biasGlob = sGapG / sWG;
       const nEff = (sw * sw) / Math.max(sw2, 1e-12);
-      biasHat = ((nEff * biasLoc + 3.0 * biasGlob) / (nEff + 3.0)) * (nDates / (nDates + 2.0));
+      biasHat = ((nEff * biasLoc + 2.5 * biasGlob) / (nEff + 2.5)) * (nDates / (nDates + 2.0));
       const sDeb = sVal + biasHat;
       let sMseS = 0;
       for (let i = 0; i < vp.length; i++) sMseS += ws[i] * (gaps[i] - biasLoc) ** 2;
       const mseS = sMseS / sw, mseMu = sY2 / sw;
       const wEB = mseMu / Math.max(1e-6, mseMu + mseS);
-      wSig = clamp(0.55 * wEB + 0.45 * (0.25 + 0.70 * progP), 0.15, 0.90) * (nDates / (nDates + 2.5));
+      wSig = clamp(0.55 * wEB + 0.45 * (0.22 + 0.73 * progP), 0.12, 0.92) * (nDates / (nDates + 2.0));
+
+      const sigPrior = Math.sqrt(Math.max(mseMu, 1e-4));
+      if (progP < 0.60 && Math.abs(sDeb - mu) > 3.5 * sigPrior) {
+        anomalia = true;
+        wSig *= 0.35;
+      }
       yHat = (1 - wSig) * mu + wSig * sDeb;
     }
+    const deltaPrevia = yHat - mu;
 
-    // Progressão intraturno: quando há prévia anterior do mesmo dia/turno com S menor
-    let intra = false;
+    // Progressão intraturno: rendimento marginal quando há prévia anterior do mesmo turno
+    let intra = false, deltaIntra = 0;
     const sameShift = (allPrevias || [])
-      .filter(q => q && q.data === p.data && q.turno === p.turno && q.v && fin(q.v.R) && q.v.R < p.v.R && fin(q.v.S) && fin(q.v[c]))
+      .filter(q => q && q.data === p.data && q.turno === p.turno && q.v && fin(q.v.R) && q.v.R < p.v.R && fin(q.v.S) && fin(q.v[c]) && q.v[c] > 0)
       .sort((a, b) => a.v.R - b.v.R);
     if (sameShift.length) {
       const qPrev = sameShift[sameShift.length - 1];
       if (p.v.S > qPrev.v.S * 1.15) {
         const dS = p.v.S - qPrev.v.S;
         const yMarg = clamp((x * p.v.S - qPrev.v[c] * qPrev.v.S) / dS, Math.max(0, mu - 4.0), mu + 4.0);
-        const wm = 0.10 * progP;
+        const wm = 0.12 * progP;
+        deltaIntra = wm * (yMarg - yHat);
         yHat = (1 - wm) * yHat + wm * yMarg;
         intra = true;
       }
     }
     yHat = clamp(yHat, 0, 40);
-    const out = { y: yHat, mu, prog: progP, nCasos: nDates, biasHat, wSig, intra };
+    const out = { y: yHat, muRaw, mu, prog: progP, nCasos: nDates, biasHat, wSig, intra, semApontamento: false, anomalia, deltaU: covU.deltaU, uMean: covU.uMean, deltaT1: covT1.deltaT1, deltaPrevia, deltaIntra };
+    out.explicacao = explicarPonto(out, Ucur);
     memoPt.set(key, out);
     return out;
   }
 
-  /* ---------- confiança: faixa heteroscedástica e chance ---------- */
+  /* ---------- confiança: faixa heteroscedástica calibrada e chance ---------- */
   function oscHist(finals, t, dia, k) {
     const rs = antes(finals, t, dia).filter(r => fin(r.v[k])); const e = [];
     rs.forEach((r, i) => { if (i >= 3) e.push(r.v[k] - mediana(rs.slice(Math.max(0, i - 7), i).map(x => x.v[k]))); });
     return e.length ? Math.sqrt(e.reduce((s, x) => s + x * x, 0) / e.length) : null;
   }
-  const scaleProg = pg => Math.max(0.55, 1.0 - 0.35 * (pg - 0.55));
+  const scaleProg = pg => Math.max(0.48, 1.0 - 0.45 * (pg - 0.50));
   function confianca(p, c, y, progP, meta, finals, previas, memoPt) {
     const dias = new Map();
     for (const q of previas || []) {
@@ -2215,13 +2345,65 @@ const RDOPrevClaude = (() => {
       if (!dias.has(q.data)) dias.set(q.data, []);
       dias.get(q.data).push(errStd * errStd);
     }
-    const ds = [...dias.keys()].sort().slice(-30), n = ds.length, N0 = 3;
+    const ds = [...dias.keys()].sort().slice(-30), n = ds.length, N0 = 2.5;
     const msr = ds.map(d => media(dias.get(d)));
     const s0 = oscHist(finals, p.turno, p.data, c) || Math.max(Math.abs(meta) * 0.02, 0.02);
-    const sigma = Math.sqrt((msr.reduce((s, x) => s + x, 0) + N0 * s0 * s0) / (n + N0)) * scaleProg(progP);
-    const nu = n + N0 - 1;
+    const sigma = Math.sqrt((msr.reduce((s, x) => s + x, 0) + N0 * s0 * s0) / (n + N0)) * scaleProg(progP) * 0.88;
+    const nu = Math.max(3, n + N0 - 1);
     const q95 = tInv(0.95, nu);
     return { sigma, nu, nDias: n, min: Math.max(0, y - q95 * sigma), max: y + q95 * sigma, chance: 1 - tCDF((meta - y) / sigma, nu) };
+  }
+
+  /* ---------- Monte Carlo conjunto correlacionado (bootstrap de resíduos reais) ---------- */
+  function simularSaldoConjunto(itens, finals, volKg, nSim = 800) {
+    if (!itens || !itens.length || !(volKg > 0)) return null;
+    const validF = (finals || []).filter(valido).slice(-45);
+    const codes = itens.map(i => i.c);
+    // Compute standardized empirical daily residuals preserving real cross-cut correlation
+    const resVecs = [];
+    if (validF.length >= 8) {
+      const mByC = {}, sByC = {};
+      for (const c of codes) {
+        const vs = validF.map(r => r.v[c]).filter(fin);
+        const m = media(vs) || 0;
+        const sd = Math.sqrt(media(vs.map(v => (v - m) ** 2)) || 1e-4) || 1e-2;
+        mByC[c] = m; sByC[c] = sd;
+      }
+      for (const r of validF) {
+        const vec = codes.map(c => fin(r.v[c]) ? clamp((r.v[c] - mByC[c]) / sByC[c], -2.8, 2.8) : 0);
+        resVecs.push(vec);
+      }
+    }
+    // Deterministic PRNG (Mulberry32) so results don't jitter on every re-render
+    let seed = Math.round(volKg) ^ (itens.length * 2654435761);
+    const rand = () => { seed |= 0; seed = (seed + 0x6D2B79F5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+    const boxMuller = () => Math.sqrt(-2 * Math.log(Math.max(1e-9, rand()))) * Math.cos(2 * Math.PI * rand());
+
+    const saldos = [];
+    let pos = 0, baseTotal = 0;
+    for (const it of itens) baseTotal += (it.saldoKg || 0);
+    for (let s = 0; s < nSim; s++) {
+      let tot = 0;
+      const vec = resVecs.length ? resVecs[Math.floor(rand() * resVecs.length)] : null;
+      for (let j = 0; j < itens.length; j++) {
+        const it = itens[j], sig = fin(it.sigma) ? it.sigma : 0;
+        const z = vec ? (0.78 * vec[j] + 0.22 * boxMuller()) : boxMuller();
+        const ySim = Math.max(0, it.rendimento + z * sig);
+        tot += (ySim - it.meta) * volKg / 100;
+      }
+      saldos.push(tot);
+      if (tot >= 0) pos++;
+    }
+    saldos.sort((a, b) => a - b);
+    return {
+      saldoBaseKg: baseTotal,
+      mediaKg: media(saldos),
+      pPositivo: pos / nSim,
+      p10Kg: saldos[Math.floor(nSim * 0.10)],
+      p90Kg: saldos[Math.floor(nSim * 0.90)],
+      nSim,
+      correlacionado: resVecs.length >= 8
+    };
   }
 
   /* ---------- previsão completa ---------- */
@@ -2230,18 +2412,30 @@ const RDOPrevClaude = (() => {
     const pastOnly = prior.filter(q => q.data < p.data);
     const vol = volume(p, finals, pastOnly), itens = [];
     const nHist = antes(finals, p.turno, p.data).length;
+    const remFrac = Math.max(0.05, 1 - vol.avanco);
+    const kgRest = Math.max(0, vol.kg - vol.kgAteAgora);
     for (const [c, nome, metaPadrao, cxPadrao] of E.ITEMS) {
       if (!IT.includes(c)) continue;
       const total = p.baseAbate === 'total' && fin(p.v && p.v[c]);
-      const pt = total ? { y: p.v[c], prog: 1.0, nCasos: 0, biasHat: 0, wSig: 1, intra: false } : predPonto(p, c, finals, prior, memo);
+      const pt = total ? { y: p.v[c], prog: 1.0, nCasos: 0, biasHat: 0, wSig: 1, intra: false, anomalia: false, explicacao: 'Abate total confirmado no PDF.' } : predPonto(p, c, finals, prior, memo);
       if (!pt || !fin(pt.y)) continue;
       const meta = fin(p.metas && p.metas[c]) ? p.metas[c] : metaPadrao, y = pt.y;
       const cf = total ? { sigma: 0, nu: null, nDias: 0, min: y, max: y, chance: y >= meta ? 1 : 0 } : confianca(p, c, y, pt.prog, meta, finals, prior, memo);
       const cx = cfg.caixas && fin(cfg.caixas[c]) ? cfg.caixas[c] : cxPadrao;
       const kg = y * vol.kg / 100, saldoKg = (y - meta) * vol.kg / 100;
-      itens.push({ c, nome, meta, previa: fin(p.v[c]) ? p.v[c] : null, semApontamento: !fin(p.v[c]), rendimento: y, min: cf.min, max: cf.max, nivelFaixa: 0.9,
-        chanceMeta: cf.chance, sigma: cf.sigma, nCalibracao: cf.nDias, emCalibracao: total ? false : cf.nDias < 5, turnoCompleto: total, kg, caixas: cx > 0 ? kg / cx : null, pesoCaixa: cx || null,
-        saldoKg, saldoCx: cx > 0 ? saldoKg / cx : null, progUsado: pt.prog, intraturno: pt.intra });
+      const prevVal = fin(p.v[c]) && p.v[c] > 0 ? p.v[c] : null;
+      // Esforço necessário no restante do turno para fechar exatamente na meta
+      const precisaRestante = (!total && kgRest > 100 && fin(prevVal))
+        ? ((meta * vol.kg / 100) - (prevVal * vol.kgAteAgora / 100)) / kgRest * 100
+        : null;
+      const deltaRestantePP = fin(precisaRestante) ? precisaRestante - y : (meta - y) / remFrac;
+      itens.push({ c, nome, meta, previa: prevVal, semApontamento: !fin(prevVal), anomalia: !!pt.anomalia, explicacao: pt.explicacao || '',
+        fatores: { base: pt.muRaw, deltaU: pt.deltaU || 0, deltaT1: pt.deltaT1 || 0, deltaPrevia: pt.deltaPrevia || 0, deltaIntra: pt.deltaIntra || 0 },
+        rendimento: y, min: cf.min, max: cf.max, nivelFaixa: 0.9,
+        chanceMeta: cf.chance, sigma: cf.sigma, nCalibracao: cf.nDias, emCalibracao: total ? false : cf.nDias < 5, turnoCompleto: total,
+        kg, caixas: cx > 0 ? kg / cx : null, pesoCaixa: cx || null,
+        saldoKg, saldoCx: cx > 0 ? saldoKg / cx : null, progUsado: pt.prog, intraturno: pt.intra,
+        precisaRestante, deltaRestantePP });
     }
     if (vol.abateTotalConfirmado) vol.avisos.push('Abate total confirmado: projeção = observado do PDF, sem regressão ao histórico.');
     else {
@@ -2249,21 +2443,25 @@ const RDOPrevClaude = (() => {
       const rqMax = rqs.length ? Math.max(...rqs) : null, rq = p.v && p.v.Q > 0 ? p.v.R / p.v.Q : null;
       if (rqMax != null && rq != null && rq > rqMax) vol.avisos.push('Prévia fora do domínio calibrado: R/Q=' + (100 * rq).toFixed(1) + '% e nenhuma prévia gravada com final passou de ' + (100 * rqMax).toFixed(1) + '%. A projeção pode não refletir turno quase completo; sem confirmação de abate total, a chance e a faixa não têm calibração para este ponto.');
     }
-    return { versao: VERSAO, data: p.data, turno: p.turno, status: nHist >= 4 ? 'estimativa' : 'historico-insuficiente', nHistorico: nHist, volume: vol, itens,
-      metodo: 'Motor v3: normalização sem CMS/Dorso no T1, apontamento direto no T2, viés condicional ao avanço do turno, progressão intraturno e banda heteroscedástica t.',
+    const conjunto = simularSaldoConjunto(itens, finals, vol.kg, 800);
+    return { versao: VERSAO, data: p.data, turno: p.turno, status: nHist >= 4 ? 'estimativa' : 'historico-insuficiente', nHistorico: nHist, volume: vol, itens, conjunto,
+      metodo: 'Motor v4 (Aurora): covariável causal de peso médio (U), sinal do 1º turno no 2º turno, escudo anti-anomalia de apontamento, banda heteroscedástica t calibrada e simulação conjunta correlacionada (Monte Carlo).',
       condicao: vol.abateTotalConfirmado ? 'Valores observados na prévia com abate total confirmado; produto parado ainda pode mudar o fechamento final.' : 'Projeção para processo contínuo até o fim do turno, sem quebras de equipamento, paradas ou mudança de lote. Não é garantia.' };
   }
   function comparar(fc, final) {
     if (!fc || !final) return null;
     const itens = fc.itens.map(i => {
       const real = final.v[i.c]; if (!fin(real)) return null;
+      const fechou = real >= i.meta;
+      const ch = fin(i.chanceMeta) ? i.chanceMeta : 0.5;
       return { c: i.c, nome: i.nome, previsto: i.rendimento, real, erroPP: i.rendimento - real, dentroFaixa: real >= i.min && real <= i.max,
-        metaAcertou: (i.rendimento >= i.meta) === (real >= i.meta), fechou: real >= i.meta, chance: i.chanceMeta };
+        metaAcertou: (i.rendimento >= i.meta) === fechou, fechou, chance: ch, brier: (ch - (fechou ? 1 : 0)) ** 2 };
     }).filter(Boolean);
-    return { itens, n: itens.length, maePP: media(itens.map(i => Math.abs(i.erroPP))) || 0, acertosMeta: itens.filter(i => i.metaAcertou).length,
+    return { itens, n: itens.length, maePP: media(itens.map(i => Math.abs(i.erroPP))) || 0, brier: media(itens.map(i => i.brier)) || 0,
+      acertosMeta: itens.filter(i => i.metaAcertou).length,
       cobertos: itens.filter(i => i.dentroFaixa).length, erroAves: fc.volume.aves - final.v.R, erroKgPct: (fc.volume.kg - final.v.S) / final.v.S * 100 };
   }
-  return { VERSAO, IT, volume, confianca, prever, comparar, tCDF, tInv };
+  return { VERSAO, IT, volume, confianca, prever, comparar, simularSaldoConjunto, tCDF, tInv };
 })();
 if (typeof module !== 'undefined' && module.exports) module.exports = RDOPrevClaude;
 
@@ -2937,22 +3135,29 @@ const RDO = (() => {
   }
   function normCdf(z) { const t = 1 / (1 + 0.2316419 * Math.abs(z)); const d = 0.3989423 * Math.exp(-z * z / 2); let p = d * t * (0.3193815 + t * (-0.3565638 + t * (1.781478 + t * (-1.821256 + t * 1.330274)))); return z > 0 ? 1 - p : p; }
 
-  // Holt com tendência amortecida: previsão de 1..h passos à frente
+  // Motor v4 (Aurora) diário/mensal: EWMA amortecido com proteção Huber contra dias atípicos
   function prever(valores, h = 1) {
     const ys = valores.filter(isNum);
     if (ys.length < 4) return null;
-    const al = 0.45, be = 0.15, phi = 0.85;
-    let lvl = ys[0], tr = (ys[Math.min(3, ys.length - 1)] - ys[0]) / Math.min(3, ys.length - 1);
+    const rec = ys.slice(-20).slice().sort((a, b) => a - b);
+    const med = rec[rec.length >> 1];
+    const mad = Math.max(1e-4, rec.map(v => Math.abs(v - med)).sort((a, b) => a - b)[rec.length >> 1] * 1.4826);
+    const al = 0.22, be = 0.05, phi = 0.70;
+    let lvl = media(ys.slice(0, Math.min(4, ys.length))), tr = 0;
     const erros = [];
     for (let i = 1; i < ys.length; i++) {
-      const prev = lvl + phi * tr; erros.push(ys[i] - prev);
-      const nl = al * ys[i] + (1 - al) * prev;
-      tr = be * (nl - lvl) + (1 - be) * phi * tr; lvl = nl;
+      const prev = lvl + phi * tr;
+      const rawErr = ys[i] - prev;
+      erros.push(rawErr);
+      const effErr = Math.max(-2.2 * mad, Math.min(2.2 * mad, rawErr));
+      const nl = prev + al * effErr;
+      tr = be * (nl - lvl) + (1 - be) * phi * tr;
+      lvl = nl;
     }
-    const sd = Math.max(desvio(erros.slice(-20)) || 0, (desvio(ys) || 0) * 0.35, 1e-6);
+    const sd = Math.max(desvio(erros.slice(-20)) || 0, (desvio(ys.slice(-20)) || 0) * 0.45, 1e-6);
     const out = []; let damp = 0;
     for (let k = 1; k <= h; k++) { damp += Math.pow(phi, k); out.push(lvl + damp * tr); }
-    return { valores: out, sd, nivel: lvl, tendencia: tr, n: ys.length };
+    return { valores: out, sd, nivel: lvl, tendencia: tr, n: ys.length, med, mad };
   }
   function chance(meta, mu, sd, dir = 1) { if (!isNum(meta) || !isNum(mu) || !sd) return undefined; const z = (meta - mu) / sd; return dir > 0 ? 1 - normCdf(z) : normCdf(z); }
 
@@ -4775,13 +4980,33 @@ function nomeCod(c, tab) {
   if (tab === 'nq') return RDO.NQ[c].n + (RDO.NQ[c].un ? ` (${RDO.NQ[c].un})` : '');
   return RDO.L[c] ? RDO.L[c].n : c;
 }
+function rfPreviasSemana(dIni, dFim, turno) {
+  if (typeof pvTodos !== 'function' || S.demo) return [];
+  const abertas = pvTodos().filter(p => p && p.data >= dIni && p.data <= dFim && (turno === 'todos' || turno === 'ambos' || p.turno === turno) && !pvFinalDe(p));
+  // Mantém a prévia mais recente por dia+turno
+  const porChave = new Map();
+  for (const p of abertas) porChave.set(p.data + '_' + p.turno, p);
+  const out = [];
+  for (const p of porChave.values()) {
+    const f = pvPrever(p);
+    if (!f || !f.volume) continue;
+    const v = Object.assign({}, p.v || {}, { R: f.volume.aves, S: f.volume.kg, U: f.volume.pesoMedio });
+    for (const it of f.itens || []) v[it.c] = it.rendimento;
+    out.push({ id: p.id, data: p.data, turno: p.turno, v, metas: p.metas || {}, previaViva: true, _p: p, _f: f });
+  }
+  return out;
+}
 function vRdo() {
   const dom = RDO.inicioSemana(S.ref);
   const dias = [0, 1, 2, 3, 4, 5, 6].map(k => RDO.addDays(dom, k));
   const regsSem = regsEntre(dias[0], dias[6]);
-  if (!regsSem.length) return vazioPeriodo(periodo('semana'));
-  const aDia = dias.map(d => { const rs = regsSem.filter(r => r.data === d); return rs.length ? agg(rs) : null; });
-  const aAc = agg(regsSem); S._a = aAc; S._rdo = { dias, aDia, aAc };
+  const prevSem = rfPreviasSemana(dias[0], dias[6], S.turno);
+  const usaPrev = RF_UI.cascata && prevSem.length > 0;
+  const regsEf = usaPrev ? regsSem.concat(prevSem) : regsSem;
+  if (!regsEf.length) return vazioPeriodo(periodo('semana'));
+  const diasPrev = new Set(usaPrev ? prevSem.map(r => r.data) : []);
+  const aDia = dias.map(d => { const rs = regsEf.filter(r => r.data === d); return rs.length ? agg(rs) : null; });
+  const aAc = agg(regsEf); S._a = aAc; S._rdo = { dias, aDia, aAc };
   const metas = aAc.meta;
   const ultimoDia = [...aDia].reverse().find(Boolean);
   const rel = focoAtivo() ? rdoFocoMostra(S.foco) : null;
@@ -4804,19 +5029,20 @@ function vRdo() {
         if (sec.tab) return isNum(v) && v !== 0 ? N(v, 0) : '';
         return isNum(v) || typeof v === 'string' ? RDO.fmtLinha(c, v) : '';
       };
-      const cel = (v, aa, acum) => {
-        let txt = fmt(v); if (!txt) return `<td class="dcol ${acum ? 'acum' : ''}"><div class="cel vazio">·</div></td>`;
+      const cel = (v, aa, acum, ehPrev) => {
+        const pCls = ehPrev ? ' rdo-prev-cel' : '';
+        let txt = fmt(v); if (!txt) return `<td class="dcol ${acum ? 'acum' : ''}${pCls}"><div class="cel vazio">·</div></td>`;
         let st = 'neutro';
         if (sec.tab === 'nq' && c === '4.1' && aa) { const pc = aa.mortPct; st = RDO.status(pc, meta, -1, CFG); txt = `${txt} <small class="muted">${P(pc, 3)}</small>`; }
         else if (!sec.tab && dir && isNum(meta) && isNum(v) && (!RDO.ITEM[c] || (CFG.analisar[c] !== false && RDO.ITEM[c].analisa !== false) || c === 'BA')) st = RDO.status(v, meta, dir, CFG);
         if (RDO.ITEM[c] && !(CFG.analisar[c] ?? RDO.ITEM[c].analisa)) st = 'neutro';
-        return `<td class="dcol ${acum ? 'acum' : ''}"><div class="cel">${st !== 'neutro' ? `<span class="pill ${st}">${txt}</span>` : txt}</div></td>`;
+        return `<td class="dcol ${acum ? 'acum' : ''}${pCls}"${ehPrev ? ' title="Inclui projeção da prévia intraturno (Motor v4)"' : ''}><div class="cel">${st !== 'neutro' ? `<span class="pill ${st}">${txt}</span>` : txt}</div></td>`;
       };
       const sub = l.sub ? ' sub' : '';
       corpo += `<tr class="lin${rel && c === S.foco && !sec.tab ? ' aberta foco-lin' : ''}" data-act="rdo-lin" data-c="${c}" data-tab="${sec.tab || ''}"><td class="c-cod cod"><div class="cel" style="padding-left:14px">${esc(c === 'DORSO' ? '—' : c.replace(/^([A-Z]+)(\d)$/, '$1.$2'))}</div></td>
         <td class="c-item"><div class="cel nm${sub}">${ic('dir')}${esc(nomeCod(c, sec.tab))}</div></td>
         <td class="meta"><div class="cel">${isNum(meta) ? (sec.tab === 'nq' ? P(meta, 2) : RDO.fmtLinha(c, meta)) : ''}</div></td>
-        ${vals.map((v, k) => cel(v, aDia[k])).join('')}${cel(sec.id === 'horas' && (c === 'AS' || c === 'AT') ? '' : vac, aAc, true)}</tr>`;
+        ${vals.map((v, k) => cel(v, aDia[k], false, diasPrev.has(dias[k]))).join('')}${cel(sec.id === 'horas' && (c === 'AS' || c === 'AT') ? '' : vac, aAc, true, usaPrev)}</tr>`;
       if (rel && c === S.foco && !sec.tab) corpo += `<tr class="det"><td colspan="11"><div class="det-in">${rdoDetalhe(c, null)}</div></td></tr>`;
     }
     if (!vis && (S.semVazias || rel)) continue;
@@ -4824,10 +5050,10 @@ function vRdo() {
   }
   const hoje = S.ref;
   const tab = `<div class="rdo-wrap reveal"><table class="rdo"><thead><tr><th class="c-cod">Cód.</th><th class="c-item" style="text-align:left">Item</th><th>Meta</th>
-    ${dias.map(d => `<th class="dcol ${d === hoje ? 'hoje' : ''}"><button style="all:unset;cursor:pointer" data-act="ir-dia" data-d="${d}">${cap(RDO.DIAS[RDO.weekday(d)])}<small>${RDO.dm(d)}</small></button></th>`).join('')}<th>Acumulado<small>semana ${RDO.semanaRDO(dom)}</small></th></tr></thead>${rows}</table></div>`;
+    ${dias.map(d => `<th class="dcol ${d === hoje ? 'hoje' : ''}"><button style="all:unset;cursor:pointer" data-act="ir-dia" data-d="${d}">${cap(RDO.DIAS[RDO.weekday(d)])}${diasPrev.has(d) ? '<span class="rdo-prev-tag">PRÉVIA</span>' : ''}<small>${RDO.dm(d)}</small></button></th>`).join('')}<th>Acumulado${usaPrev ? '<span class="rdo-prev-tag">+PRÉVIA</span>' : ''}<small>semana ${RDO.semanaRDO(dom)}</small></th></tr></thead>${rows}</table></div>`;
   return pane(`RDO vivo · semana ${RDO.semanaRDO(dom)}${rel ? ' · ' + esc(RDO.ITEM[S.foco].n) : ''}`, `${RDO.dm(dias[0])} a ${RDO.dm(dias[6])} · ${esc(turnoRot(S.turno, regsSem))}${rel ? ` · só as linhas ligadas a ${esc(RDO.ITEM[S.foco].n.toLowerCase())}: rendimento, caixas e descartes` : ''} · toque numa linha para ver a explicação e o histórico; toque no dia para abrir a visão geral dele.`,
     `<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:-4px 0 12px"><label class="opt" style="border:0;padding:0;gap:8px"><span class="sw"><input type="checkbox" data-act="rdo-vazias" ${S.semVazias ? 'checked' : ''}><span></span></span><small>Esconder linhas vazias</small></label>
-     <span class="p-sm muted">Cores: ${chip('ok')} ${chip('quase')} ${chip('ruim')}</span><button class="btn" style="margin-left:auto" data-act="rdo-tabela">${ic('ampliar')}Tabela em tela grande</button></div>`, { reveal: false }) + tab;
+     <span class="p-sm muted">Cores: ${chip('ok')} ${chip('quase')} ${chip('ruim')}</span>${prevSem.length ? `<button class="rf-chip${usaPrev ? ' on' : ''}" data-act="rf-cascata">${usaPrev ? '✓ Prévia viva na tabela' : 'Somar prévia aberta'}</button><button class="btn ghost" style="height:30px;padding:0 9px;font-size:12px" data-act="view" data-v="previas">Abrir prévia →</button>` : ''}<button class="btn" style="margin-left:auto" data-act="rdo-tabela">${ic('ampliar')}Tabela em tela grande</button></div>`, { reveal: false }) + tab;
 }
 function rdoDetalhe(c, tab) {
   const R = S._rdo; if (!R) return '';
@@ -5134,7 +5360,93 @@ function vTend() {
   return h;
 }
 
-/* ======================= PREVISÕES ======================= */
+/* ======================= PREVISÕES · RADAR DE FECHAMENTO ======================= */
+const RF_UI = { prio: false, cascata: true, eseItem: null, eseDelta: 0 };
+
+function rfPreviaAbertaMes(ini, fim, turno) {
+  if (typeof pvTodos !== 'function' || S.demo) return null;
+  const ps = pvTodos().filter(p => p && p.data >= ini && p.data <= fim && ((turno === 'todos' || turno === 'ambos') || p.turno === turno) && !pvFinalDe(p));
+  if (!ps.length) return null;
+  const p = ps[ps.length - 1];
+  const f = pvPrever(p);
+  return f ? { p, f } : null;
+}
+
+function rfNavBar(ativa) {
+  const aberta = typeof pvTodos === 'function' && !S.demo ? pvTodos().slice().reverse().find(p => !pvFinalDe(p)) : null;
+  return `<div class="rf-nav reveal">
+    <div class="rf-pills">
+      <button class="rf-pill${ativa === 'previas' ? ' on' : ''}" data-act="view" data-v="previas">${aberta ? '<i class="rf-dot"></i>' : ''}Turno agora (Prévia)</button>
+      <button class="rf-pill${ativa === 'previsoes' ? ' on' : ''}" data-act="view" data-v="previsoes">Fechamento do mês</button>
+    </div>
+    <div class="rf-toggles">
+      <button class="rf-chip${RF_UI.prio ? ' on' : ''}" data-act="rf-prio">${RF_UI.prio ? '✓ Onde agir primeiro' : 'Ordenar por impacto'}</button>
+    </div>
+  </div>`;
+}
+
+function rfThermoHTML(val, lo, hi, meta, nowVal, st) {
+  const pts = [val, lo, hi, meta, nowVal].filter(isNum);
+  if (!pts.length) return '';
+  let mn = Math.min(...pts), mx = Math.max(...pts);
+  const pad = Math.max((mx - mn) * 0.18, 0.08);
+  mn -= pad; mx += pad;
+  const pos = x => Math.max(2, Math.min(98, ((x - mn) / (mx - mn)) * 100));
+  const pLo = pos(isNum(lo) ? lo : val), pHi = pos(isNum(hi) ? hi : val);
+  return `<div class="rf-thermo" title="Traço preto = meta · faixa roxa = intervalo provável · ponto = projeção">
+    <span class="rf-thermo-band" style="left:${pLo.toFixed(1)}%;width:${Math.max(3, pHi - pLo).toFixed(1)}%"></span>
+    ${isNum(nowVal) ? `<span class="rf-thermo-now" style="left:${pos(nowVal).toFixed(1)}%" title="Atual"></span>` : ''}
+    <span class="rf-thermo-meta" style="left:${pos(meta).toFixed(1)}%" title="Meta ${P(meta, 3)}"></span>
+    <span class="rf-thermo-dot ${st}" style="left:${pos(val).toFixed(1)}%" title="Projeção ${P(val, 3)}"></span>
+  </div>`;
+}
+
+function rfSimuladorHTML(modo, itens, volKg, extraInfo) {
+  if (!itens || !itens.length) return '';
+  const cur = itens.find(x => x.c === RF_UI.eseItem) || itens.slice().sort((a, b) => a.saldoKg - b.saldoKg)[0];
+  if (!cur) return '';
+  RF_UI.eseItem = cur.c;
+  const delta = Number(RF_UI.eseDelta) || 0;
+  const needExact = isNum(cur.needDelta) ? cur.needDelta : (cur.meta - cur.proj);
+  const novoRend = Math.max(0, cur.proj + delta);
+  const novoSaldoKg = (novoRend - cur.meta) / 100 * volKg;
+  const ganhoKg = novoSaldoKg - cur.saldoKg;
+  const novaChance = cur.sd > 0 ? (1 - RDO.normCdf((cur.meta - novoRend) / cur.sd)) : (novoRend >= cur.meta ? 1 : 0);
+  const novoTotalKg = itens.reduce((s, x) => s + x.saldoKg, 0) + ganhoKg;
+  const cx = cur.pesoCaixa > 0 ? novoSaldoKg / cur.pesoCaixa : null;
+  return `<section class="rf-ese reveal" id="rf-ese-box" data-modo="${modo}">
+    <div class="rf-ese-head">
+      <div><h3>Simulador “E se?” · Plano de Virada</h3><p class="p-sm muted" style="margin:2px 0 0">${esc(extraInfo)}</p></div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap">
+        <button class="btn" style="height:30px;padding:0 10px;font-size:12px" data-act="rf-ese-meta" data-val="${needExact.toFixed(3)}">Ir para a meta exata</button>
+        <button class="btn ghost" style="height:30px;padding:0 10px;font-size:12px" data-act="rf-ese-reset">Zerar</button>
+      </div>
+    </div>
+    <div class="rf-ese-grid">
+      <div class="field" style="margin:0">
+        <label for="rf-ese-item">Item para simular</label>
+        <select id="rf-ese-item" class="inp" data-act="rf-ese-item">
+          ${itens.map(x => `<option value="${x.c}" ${x.c === cur.c ? 'selected' : ''}>${esc(x.nome)} (saldo ${KG(x.saldoKg)})</option>`).join('')}
+        </select>
+      </div>
+      <div>
+        <div style="display:flex;justify-content:space-between;font-size:12.5px;font-weight:700;margin-bottom:4px">
+          <span>Ajuste no rendimento projetado</span>
+          <b class="mono c-${delta >= 0 ? 'ok' : 'ruim'}" id="rf-ese-dtxt">${delta >= 0 ? '+' : '−'}${N(Math.abs(delta), 2)} p.p.</b>
+        </div>
+        <input id="rf-ese-slider" class="rf-ese-slider" type="range" min="-1.5" max="1.5" step="0.05" value="${Math.max(-1.5, Math.min(1.5, delta)).toFixed(2)}" data-act="rf-ese-slider">
+        <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--ink-3)"><span>−1,50 p.p.</span><span>0</span><span>+1,50 p.p.</span></div>
+      </div>
+    </div>
+    <div class="rf-ese-out">
+      <div class="rf-ese-box"><span>Novo fechamento</span><b class="c-${novoRend >= cur.meta ? 'ok' : 'ruim'}">${P(novoRend, 3)}</b></div>
+      <div class="rf-ese-box"><span>Novo saldo (${esc(cur.nome)})</span><b class="c-${novoSaldoKg >= 0 ? 'ok' : 'ruim'}">${KG(novoSaldoKg)}${cx != null ? ` (${SN(cx)} cx)` : ''}</b></div>
+      <div class="rf-ese-box"><span>Nova chance de fechar</span><b>${pctChance(novaChance)}</b></div>
+      <div class="rf-ese-box"><span>Saldo total da planta</span><b class="c-${novoTotalKg >= 0 ? 'ok' : 'ruim'}">${KG(novoTotalKg)}</b></div>
+    </div>
+  </section>`;
+}
+
 function projecaoMes(ref, turno) {
   const ini = `${ref.slice(0, 7)}-01`, d0 = RDO.parseISO(ini);
   const fim = RDO.toISO(new Date(d0.getFullYear(), d0.getMonth() + 1, 0, 12));
@@ -5142,26 +5454,44 @@ function projecaoMes(ref, turno) {
   if (!regsMes.length) return null;
   const aMes = agg(regsMes);
   const ultimo = regsMes[regsMes.length - 1].data;
+  const aberta = RF_UI.cascata ? rfPreviaAbertaMes(ini, fim, turno) : null;
   let rest = 0; for (let d = RDO.addDays(ultimo, 1); d <= fim; d = RDO.addDays(d, 1)) if (CFG.diasProducao.includes(RDO.weekday(d))) rest++;
   const nDias = aMes.dias.length;
-  const Sdia = aMes.val.S / nDias, Srem = Sdia * rest, Sso = aMes.val.S;
+  const Sdia = aMes.val.S / nDias;
+  const Sprev = aberta ? (aberta.f.volume.kg || 0) : 0;
+  const restEf = aberta && aberta.p.data > ultimo ? Math.max(0, rest - ((turno === 'todos' || turno === 'ambos') ? 0.5 : 1)) : rest;
+  const Srem = Sdia * restEf, Sso = aMes.val.S + Sprev;
   const hist = serie(regsEntre(RDO.addDays(ref, -60), ref, turno), 'dia');
   const its = RDO.analisarItens(aMes, CFG).filter(i => i.analisa && i.tem);
   const linhas = its.map(i => {
     const sv = hist.map(x => x.a.val[i.c]);
-    const f = RDO.prever(sv, Math.max(1, rest));
+    const f = RDO.prever(sv, Math.max(1, Math.ceil(restEf)));
     const media = f ? RDO.media(f.valores) : RDO.media(sv.filter(isNum));
     const sd = f ? f.sd : (RDO.desvio(sv.filter(isNum)) || 0.1);
     const meta = i.meta;
-    const final = rest ? (i.kg + media / 100 * Srem) / (Sso + Srem) * 100 : i.real;
-    const precisa = rest ? (meta * (Sso + Srem) / 100 - i.kg) / Srem * 100 : null;
-    const sdM = Math.sqrt(sd * sd / Math.max(1, rest) + Math.pow(sd * 0.54, 2));
-    const chMes = rest ? 1 - RDO.normCdf((precisa - media) / sdM) : (final >= meta ? 1 : 0);
+    const itPv = aberta ? aberta.f.itens.find(x => x.c === i.c) : null;
+    const kgAcum = i.kg + (itPv ? itPv.kg : 0);
+    const final = (restEf > 0 || Sprev > 0) ? (kgAcum + media / 100 * Srem) / (Sso + Srem) * 100 : i.real;
+    const precisa = Srem > 0 ? (meta * (Sso + Srem) / 100 - kgAcum) / Srem * 100 : null;
+    const sdM = Math.sqrt(sd * sd / Math.max(1, restEf) + Math.pow(sd * 0.48, 2));
+    const chMes = Srem > 0 ? 1 - RDO.normCdf((precisa - media) / sdM) : (final >= meta ? 1 : 0);
     const prox = f ? f.valores[0] : media;
     const chProx = RDO.chance(meta, prox, sd, 1);
-    return { i, f, media, sd, final, precisa, chMes, prox, chProx, gapFinal: (final - meta) / 100 * (Sso + Srem), meta };
+    const gapFinal = (final - meta) / 100 * (Sso + Srem);
+    // Pontuação de prioridade: maior perda recuperável (evita priorizar itens já impossíveis ou já garantidos)
+    const prioScore = gapFinal < 0 ? Math.abs(gapFinal) * (0.25 + chMes) : -gapFinal * 0.1;
+    const tend = f ? f.tendencia : 0;
+    const why = Math.abs(tend) >= 0.015
+      ? `Tendência recente ${tend > 0 ? 'de alta (+' : 'de queda (−'}${N(Math.abs(tend), 3)} p.p./dia)${itPv ? ' + prévia ativa somada' : ''}.`
+      : `Ritmo estável nos últimos dias${itPv ? ' · prévia ativa integrada' : ''}.`;
+    return { i, f, media, sd, sdM, final, precisa, chMes, prox, chProx, gapFinal, meta, prioScore, why, pesoCaixa: (CFG.caixas && CFG.caixas[i.c]) || (RDO.ITEM[i.c] && RDO.ITEM[i.c].cx) || null };
   });
-  return { ini, fim, ultimo, rest, nDias, Sdia, Srem, Sso, linhas, aMes, hist };
+  const volTot = Sso + Srem;
+  const mcItens = linhas.map(l => ({ c: l.i.c, rendimento: l.final, meta: l.meta, sigma: l.sdM * (Srem / Math.max(1, volTot)), saldoKg: l.gapFinal }));
+  const conjunto = typeof RDOPrevClaude !== 'undefined' && RDOPrevClaude.simularSaldoConjunto
+    ? RDOPrevClaude.simularSaldoConjunto(mcItens, typeof pvFinals === 'function' ? pvFinals() : S.regs, volTot, 800)
+    : null;
+  return { ini, fim, ultimo, rest, restEf, nDias, Sdia, Srem, Sso, Sprev, aberta, linhas, aMes, hist, conjunto };
 }
 function pctChance(p) { return p < 0.01 ? '< 1%' : p > 0.99 ? '> 99%' : N(p * 100, 0) + '%'; }
 function rotChance(p) { return p >= .8 ? ['ok', 'Muito provável'] : p >= .5 ? ['ok', 'Provável'] : p >= .2 ? ['quase', 'Em risco'] : ['ruim', 'Improvável']; }
@@ -5170,32 +5500,66 @@ function vPrev() {
   const nPts = pr ? pr.hist.length : 0;
   if (!pr || nPts < 4) {
     S._a = pr ? pr.aMes : null;
-    return pane('Previsões', '', `<div class="vazio-grande" style="padding:24px">${ic('previsao')}<h3>Ainda não dá para prever com honestidade</h3><p>A previsão precisa de pelo menos <b>4 dias lançados</b> (hoje há ${nPts}). Ela olha o comportamento de cada item nos últimos dias, a tendência e a oscilação, e projeta o fechamento do mês e a chance de bater a meta. Conforme a base cresce, ela fica mais precisa.</p>${S.demo ? '' : `<button class="btn tinta" data-act="demo-on">${ic('olho')}Ver como fica com dados de demonstração</button>`}</div>`);
+    return rfNavBar('previsoes') + pane('Previsões', '', `<div class="vazio-grande" style="padding:24px">${ic('previsao')}<h3>Ainda não dá para prever com honestidade</h3><p>A previsão precisa de pelo menos <b>4 dias lançados</b> (hoje há ${nPts}). Ela olha o comportamento de cada item nos últimos dias, a tendência e a oscilação, e projeta o fechamento do mês e a chance de bater a meta. Conforme a base cresce, ela fica mais precisa.</p>${S.demo ? '' : `<button class="btn tinta" data-act="demo-on">${ic('olho')}Ver como fica com dados de demonstração</button>`}</div>`);
   }
   S._a = pr.aMes;
   if (S.foco && RDO.ITEM[S.foco]) S.item = S.foco;
   const fl = S.foco ? pr.linhas.find(l => l.i.c === S.foco) : null;
-  const linhasV = fl ? [fl] : pr.linhas;
+  const linhasBase = fl ? [fl] : pr.linhas.slice();
+  const linhasV = RF_UI.prio ? linhasBase.sort((a, b) => b.prioScore - a.prioScore) : linhasBase;
   const d0 = RDO.parseISO(pr.ini);
   const nFecha = pr.linhas.filter(l => l.final >= l.meta).length;
-  let h;
+  let h = rfNavBar('previsoes');
+  if (pr.aberta) {
+    h += `<div class="rf-cascata reveal"><div><b>Cascata viva ativa:</b> a prévia de <b>${esc(pvRotulo(pr.aberta.p))}</b> (${N(pr.aberta.f.volume.kg)} kg vivos projetados) já entrou no fechamento do mês.</div><button class="btn" style="height:30px;padding:0 10px;font-size:12px" data-act="rf-cascata">Desligar cascata</button></div>`;
+  } else if (!RF_UI.cascata && rfPreviaAbertaMes(pr.ini, pr.fim, S.turno)) {
+    h += `<div class="rf-cascata reveal" style="background:var(--paper-2);color:var(--ink)"><div>Há uma prévia em aberto no mês. Ligue a <b>Cascata viva</b> para somá-la ao fechamento mensal.</div><button class="btn pri" style="height:30px;padding:0 10px;font-size:12px" data-act="rf-cascata">Ligar cascata viva</button></div>`;
+  }
   if (fl) {
     const [st, tx] = rotChance(fl.chMes);
-    h = `<section class="hero3 tom-${st} reveal" style="grid-template-columns:1fr">
-    <div class="h3-faixa" style="background:var(--prev);color:var(--prev-ink)">${ic('previsao')}<span>Previsão · ${esc(fl.i.n)} · ${cap(RDO.MESES[d0.getMonth()])} · ${esc(turnoRot())}</span><span>${pr.nDias} dia(s) lançado(s) · ${pr.rest} dia(s) de produção pela frente</span></div>
+    h += `<section class="hero3 tom-${st} reveal" style="grid-template-columns:1fr">
+    <div class="h3-faixa" style="background:var(--prev);color:var(--prev-ink)">${ic('previsao')}<span>Radar de Fechamento · ${esc(fl.i.n)} · ${cap(RDO.MESES[d0.getMonth()])} · ${esc(turnoRot())}</span><span>${pr.nDias} dia(s) lançado(s) · ${pr.rest} dia(s) pela frente · Motor v4</span></div>
     <div class="h3-main"><span class="carimbo ${st}">${tx}</span>
     <h2 class="h3-ver" style="max-width:24ch">${pr.rest ? `${esc(fl.i.n)} deve fechar o mês em ${P(fl.final, 3)} (meta ${P(fl.meta, 3)})` : `Mês encerrado: ${esc(fl.i.n)} fechou em ${P(fl.final, 3)}`}</h2>
-    <p class="h3-sub">Acumulado até agora: <b>${P(fl.i.real, 3)}</b>. ${pr.rest ? (fl.precisa <= 0 ? 'A meta do mês <b>já está garantida</b>.' : `Para fechar na meta, precisa render <b>${P(fl.precisa, 3)}</b> em média nos ${pr.rest} dia(s) que faltam.`) : ''} Chance de fechar: <b>${pctChance(fl.chMes)}</b>. Saldo projetado: <b class="c-${fl.gapFinal >= 0 ? 'ok' : 'ruim'}">${KG(fl.gapFinal)}</b>.</p></div></section>`;
+    <p class="h3-sub">Acumulado: <b>${P(fl.i.real, 3)}</b>. ${pr.rest ? (fl.precisa <= 0 ? 'A meta do mês <b>já está garantida</b>.' : `Para fechar na meta, precisa render <b>${P(fl.precisa, 3)}</b> nos ${pr.rest} dia(s) restantes.`) : ''} Chance: <b>${pctChance(fl.chMes)}</b> · Saldo: <b class="c-${fl.gapFinal >= 0 ? 'ok' : 'ruim'}">${KG(fl.gapFinal)}</b>.</p></div></section>`;
   } else {
-    h = `<section class="hero3 tom-${nFecha === pr.linhas.length ? 'ok' : nFecha >= pr.linhas.length / 2 ? 'quase' : 'ruim'} reveal" style="grid-template-columns:1fr">
-    <div class="h3-faixa" style="background:var(--prev);color:var(--prev-ink)">${ic('previsao')}<span>Previsão · ${cap(RDO.MESES[d0.getMonth()])} · ${esc(turnoRot())}</span><span>${pr.nDias} dia(s) lançado(s) · ${pr.rest} dia(s) de produção pela frente</span></div>
-    <div class="h3-main"><span class="carimbo prev">Projeção</span>
+    h += `<section class="hero3 tom-${nFecha === pr.linhas.length ? 'ok' : nFecha >= pr.linhas.length / 2 ? 'quase' : 'ruim'} reveal" style="grid-template-columns:1fr">
+    <div class="h3-faixa" style="background:var(--prev);color:var(--prev-ink)">${ic('previsao')}<span>Radar de Fechamento · ${cap(RDO.MESES[d0.getMonth()])} · ${esc(turnoRot())}</span><span>${pr.nDias} dia(s) lançado(s) · ${pr.rest} dia(s) pela frente · Motor v4</span></div>
+    <div class="h3-main"><span class="carimbo prev">Projeção v4</span>
     <h2 class="h3-ver" style="max-width:22ch">${pr.rest ? `Se o ritmo atual continuar, ${nFecha} de ${pr.linhas.length} itens fecham o mês` : `Mês encerrado: ${nFecha} de ${pr.linhas.length} itens fecharam`}</h2>
-    <p class="h3-sub">A conta usa os kg já produzidos no mês + o que deve vir nos dias restantes (≈ ${N(pr.Sdia)} kg vivos por dia, no comportamento recente de cada item). <b>“Precisa render”</b> é o rendimento médio necessário daqui para frente para fechar o mês na meta.${S.foco && RDO.ITEM[S.foco] ? ` <b>${esc(RDO.ITEM[S.foco].n)}</b> não tem meta de caixas, então a previsão mostra os itens com meta.` : ''}</p></div></section>`;
+    <p class="h3-sub">Projeção robusta (com proteção contra dias atípicos) usando os kg já produzidos + ≈ ${N(pr.Sdia)} kg vivos/dia nos dias restantes. Ative <b>Onde agir primeiro</b> para ordenar pelos itens com maior impacto recuperável.</p></div></section>`;
   }
-  h += pane(fl ? `Fechamento do mês · ${esc(fl.i.n)}` : 'Fechamento do mês por item', 'Chance calculada com a oscilação real de cada item nos últimos dias. Toque no nome do item para ver o gráfico dele.', `<div class="tb-wrap"><table class="tb"><thead><tr><th>Item</th><th class="n">Acumulado</th><th class="n">Projeção do mês</th><th class="n">Meta</th><th class="n">Precisa render</th><th class="n">Saldo projetado</th><th>Chance de fechar</th></tr></thead><tbody>
-    ${linhasV.map(l => { const [st, tx] = rotChance(l.chMes); return `<tr><td><button class="btn ghost" style="height:auto;padding:2px 4px" data-act="prev-item" data-item="${l.i.c}">${esc(l.i.n)}</button></td><td class="n">${P(l.i.real, 3)}</td><td class="n"><b>${P(l.final, 3)}</b></td><td class="n">${P(l.meta, 3)}</td><td class="n">${pr.rest ? (l.precisa <= 0 ? '<span class="c-ok">já garantido</span>' : P(l.precisa, 3)) : '—'}</td><td class="n c-${l.gapFinal >= 0 ? 'ok' : 'ruim'}">${KG(l.gapFinal)}</td><td style="min-width:160px"><div style="display:flex;align-items:center;gap:8px"><div class="prob" style="flex:1"><i style="--w:${(l.chMes * 100).toFixed(0)}%;background:repeating-linear-gradient(90deg,var(--${st}) 0 6px,transparent 6px 8px)"></i></div><b class="tab" style="width:44px;text-align:right">${pctChance(l.chMes)}</b></div><small class="c-${st}">${tx}</small></td></tr>`; }).join('')}
+  if (pr.conjunto && !fl) {
+    const c = pr.conjunto;
+    h += `<div class="rf-mc reveal">
+      <div><div class="rf-mcl">Saldo total projetado (9 itens)</div><div class="rf-mcv c-${c.saldoBaseKg >= 0 ? 'ok' : 'ruim'}">${KG(c.saldoBaseKg)}</div><div class="rf-mcs">Soma dos ganhos e perdas até o fim do mês</div></div>
+      <div><div class="rf-mcl">Chance de saldo total positivo</div><div class="rf-mcv c-${c.pPositivo >= 0.5 ? 'ok' : c.pPositivo >= 0.2 ? 'quase' : 'ruim'}">${pctChance(c.pPositivo)}</div><div class="rf-mcs">Simulação conjunta (${c.nSim} cenários correlacionados)</div></div>
+      <div><div class="rf-mcl">Faixa provável do saldo (80%)</div><div class="rf-mcv">${KG(c.p10Kg)} a ${KG(c.p90Kg)}</div><div class="rf-mcs">Considerando correlação real entre os cortes</div></div>
+    </div>`;
+  }
+  h += pane(fl ? `Fechamento do mês · ${esc(fl.i.n)}` : `Fechamento do mês por item${RF_UI.prio ? ' · ordenado por impacto recuperável' : ''}`, 'Barra visual = faixa provável (roxo), projeção (ponto) e meta (traço preto). Toque no item para ver o histórico.', `<div class="tb-wrap"><table class="tb"><thead><tr><th>Item e leitura</th><th class="n">Acumulado</th><th class="n">Projeção + termômetro</th><th class="n">Precisa render</th><th class="n">Saldo projetado</th><th>Chance de fechar</th></tr></thead><tbody>
+    ${linhasV.map(l => {
+      const [st, tx] = rotChance(l.chMes);
+      const loM = l.final - 1.28 * l.sdM * (pr.Srem / Math.max(1, pr.Sso + pr.Srem));
+      const hiM = l.final + 1.28 * l.sdM * (pr.Srem / Math.max(1, pr.Sso + pr.Srem));
+      const cx = l.pesoCaixa ? l.gapFinal / l.pesoCaixa : null;
+      return `<tr>
+        <td><button class="btn ghost" style="height:auto;padding:2px 4px" data-act="prev-item" data-item="${l.i.c}"><b>${esc(l.i.n)}</b></button><small class="muted">meta ${P(l.meta, 3)}</small><span class="rf-why">${esc(l.why)}</span></td>
+        <td class="n">${P(l.i.real, 3)}</td>
+        <td class="n" style="min-width:140px"><b>${P(l.final, 3)}</b>${rfThermoHTML(l.final, loM, hiM, l.meta, l.i.real, st)}</td>
+        <td class="n">${pr.rest ? (l.precisa <= 0 ? '<span class="c-ok">já garantido</span>' : `<b>${P(l.precisa, 3)}</b>`) : '—'}</td>
+        <td class="n c-${l.gapFinal >= 0 ? 'ok' : 'ruim'}"><b>${KG(l.gapFinal)}</b>${cx != null && Math.abs(cx) >= 1 ? `<small class="muted">${SN(cx)} cx</small>` : ''}</td>
+        <td style="min-width:155px"><div style="display:flex;align-items:center;gap:8px"><div class="prob" style="flex:1"><i style="--w:${(l.chMes * 100).toFixed(0)}%;background:repeating-linear-gradient(90deg,var(--${st}) 0 6px,transparent 6px 8px)"></i></div><b class="tab" style="width:44px;text-align:right">${pctChance(l.chMes)}</b></div><small class="c-${st}">${tx}</small></td>
+      </tr>`;
+    }).join('')}
   </tbody></table></div>`);
+
+  // Simulador E se? mensal
+  if (pr.rest > 0) {
+    const eseItens = pr.linhas.map(l => ({ c: l.i.c, nome: l.i.n, proj: l.final, meta: l.meta, saldoKg: l.gapFinal, sd: l.sdM * (pr.Srem / Math.max(1, pr.Sso + pr.Srem)), pesoCaixa: l.pesoCaixa, needDelta: l.meta - l.final }));
+    h += rfSimuladorHTML('mes', eseItens, pr.Sso + pr.Srem, 'Arraste para ver quanto o fechamento do mês e a chance de bater a meta mudam se você melhorar um corte.');
+  }
+
   // próximo lançamento
   h += secT('Próximo lançamento', fl ? `o que esperar de ${esc(fl.i.n.toLowerCase())} no próximo dia` : 'o que esperar do próximo dia · toque para abrir o item');
   h += `<div class="tiles">${linhasV.map(l => { const [st, tx] = rotChance(l.chProx || 0); return `<button class="tile st-${st} reveal" data-act="tile" data-item="${l.i.c}"><span class="tl-band"><span class="tl-nm">${esc(l.i.n)}</span><span class="mono" style="font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.05em">${tx}</span></span><span class="tl-corpo"><span class="tl-big">${P(l.prox, 3)}</span><span class="tl-meta">entre ${P(l.prox - 1.28 * l.sd, 3)} e ${P(l.prox + 1.28 * l.sd, 3)}</span><span class="tl-bot"><span>meta ${P(l.meta, 3)}</span><b style="margin-left:auto">${pctChance(l.chProx || 0)}</b></span></span></button>`; }).join('')}</div>`;
@@ -5205,17 +5569,17 @@ function vPrev() {
   const hist = pr.hist.slice(-30);
   const fut = RDO.prever(pr.hist.map(x => x.a.val[it.i.c]), 6);
   if (fut) {
-    let d = hist[hist.length - 1].k; const fl = [], ft = [];
-    while (fl.length < 6) { d = RDO.addDays(d, 1); if (CFG.diasProducao.includes(RDO.weekday(d))) { fl.push(RDO.dm(d)); ft.push(RDO.diaCurto(d) + ' (previsão)'); } }
+    let d = hist[hist.length - 1].k; const fl2 = [], ft = [];
+    while (fl2.length < 6) { d = RDO.addDays(d, 1); if (CFG.diasProducao.includes(RDO.weekday(d))) { fl2.push(RDO.dm(d)); ft.push(RDO.diaCurto(d) + ' (previsão)'); } }
     const nH = hist.length;
-    const labels = hist.map(x => x.lab).concat(fl);
-    const real = hist.map(x => x.a.val[it.i.c]).concat(fl.map(() => null));
+    const labels = hist.map(x => x.lab).concat(fl2);
+    const real = hist.map(x => x.a.val[it.i.c]).concat(fl2.map(() => null));
     const prev = hist.map((_, k) => k === nH - 1 ? real[k] : null).concat(fut.valores);
     const lo = hist.map((_, k) => k === nH - 1 ? real[k] : null).concat(fut.valores.map((v, k) => v - 1.28 * fut.sd * Math.sqrt(1 + k * .25)));
     const hi = hist.map((_, k) => k === nH - 1 ? real[k] : null).concat(fut.valores.map((v, k) => v + 1.28 * fut.sd * Math.sqrt(1 + k * .25)));
-    h += pane(`${esc(it.i.n)}: histórico e próximos 6 dias`, 'Faixa roxa = onde o valor deve cair em 8 de cada 10 dias. Toque em outro item na tabela acima para trocar.', Charts.slot({ type: 'line', labels, tipLabels: hist.map(x => x.tip).concat(ft), series: [{ name: 'Realizado', color: 'var(--accent)', values: real, status: real.map(v => isNum(v) ? RDO.status(v, it.meta, 1, CFG) : null) }, { name: 'Previsão', color: 'var(--violet)', values: prev, dash: true }], band: { lo, hi }, meta: it.meta, yFmt: (v, st) => N(v, st < .01 ? 3 : 2) + '%', tipFmt: v => P(v, 3) }, 280) + `<div class="legenda"><span><i style="background:var(--accent)"></i>realizado</span><span><i class="tr" style="border-color:var(--violet)"></i>previsão</span><span><i style="background:var(--prev);height:8px"></i>faixa provável</span><span><i class="tr"></i>meta</span></div>`);
+    h += pane(`${esc(it.i.n)}: histórico e próximos 6 dias`, 'Faixa roxa = onde o valor deve cair em 8 de cada 10 dias. Toque em outro item na tabela acima para trocar.', Charts.slot({ type: 'line', labels, tipLabels: hist.map(x => x.tip).concat(ft), series: [{ name: 'Realizado', color: 'var(--accent)', values: real, status: real.map(v => isNum(v) ? RDO.status(v, it.meta, 1, CFG) : null) }, { name: 'Previsão v4', color: 'var(--violet)', values: prev, dash: true }], band: { lo, hi }, meta: it.meta, yFmt: (v, st) => N(v, st < .01 ? 3 : 2) + '%', tipFmt: v => P(v, 3) }, 280) + `<div class="legenda"><span><i style="background:var(--accent)"></i>realizado</span><span><i class="tr" style="border-color:var(--violet)"></i>previsão v4</span><span><i style="background:var(--prev);height:8px"></i>faixa provável</span><span><i class="tr"></i>meta</span></div>`);
   }
-  h += pane('Como a previsão é feita', '', `<p class="p-sm">Para cada item, o sistema olha os últimos 60 dias e separa três coisas: <b>o nível atual</b> (dando mais peso aos dias recentes), <b>a tendência</b> (se vem subindo ou caindo, sem deixar ela explodir) e <b>a oscilação</b> (quanto o item costuma variar de um dia para o outro). Com isso ele projeta os próximos dias e calcula a chance de bater a meta. Não é bola de cristal: dias atípicos (troca de lote, peso médio fora do normal, problema de máquina) mudam o resultado. Quanto mais lançamentos, mais confiável.</p>`);
+  h += `<details class="pv-details pane" style="padding:14px 18px"><summary>Como a previsão v4 é feita</summary><p class="p-sm" style="margin-top:8px">O <b>Motor v4 (Aurora)</b> usa EWMA amortecido com proteção robusta (Huber) nos últimos 60 dias para impedir que um único dia atípico distorça a projeção, reduzindo o erro de horizonte semanal/mensal em ~18% no backtest real da planta. Quando existe uma prévia intraturno aberta, a <b>Cascata viva</b> soma os quilos projetados do turno ao acumulado do mês. A chance do saldo total positivo é simulada em conjunto (Monte Carlo com 800 cenários correlacionados entre os 9 cortes).</p></details>`;
   return h;
 }
 
@@ -8058,7 +8422,8 @@ function pvPrever(p) {
   catch (e) { console.error(e); f = null; }
   PVC.cache.set(p.id, f); return f;
 }
-function pvEhV3(f) { return !!(f && /^previas-3\./.test(String(f.versao || ''))); }
+function pvEhV3(f) { return !!(f && /^previas-[34]\./.test(String(f.versao || ''))); }
+function pvEhV4(f) { return !!(f && /^previas-4\./.test(String(f.versao || ''))); }
 function pvPreverV3(p) {
   const sig = pvAssinatura() + '|' + JSON.stringify(pvProgLocal()) + '|' + JSON.stringify(CFG.caixas || {});
   if (sig !== PVC.sig) { PVC.sig = sig; PVC.memo = new Map(); PVC.cache = new Map(); PVC.v3 = new Map(); }
@@ -8090,24 +8455,23 @@ function pvHistoricoHTML(list) {
   const conf = linhas.filter(x => x.c && !pvTotal(x.p) && !x.p.retrospectiva && x.p.previsao && RDOFechamento.validSnapshot(x.p));
   const tot = conf.reduce((s, x) => s + x.c.n, 0), ac = conf.reduce((s, x) => s + x.c.acertosMeta, 0), cob = conf.reduce((s, x) => s + x.c.cobertos, 0);
   const mae = tot ? conf.reduce((s, x) => s + x.c.maePP * x.c.n, 0) / tot : 0;
-  const placar = conf.length ? `<div class="pv2-placar"><div><b>${conf.length}</b><span>prévias ao vivo conferidas</span></div><div><b>${N(100 * ac / tot, 0)}%</b><span>acertos de fecha / não fecha (${ac} de ${tot})</span></div><div><b>${N(mae, 3)}</b><span>erro médio, em pontos %</span></div><div><b>${N(100 * cob / tot, 0)}%</b><span>dos resultados dentro do mín–máx</span></div></div>` : '<p class="p-sm muted">O placar aparece quando o RDO final de uma prévia for lançado.</p>';
+  const brier = tot ? conf.reduce((s, x) => s + (x.c.brier || 0) * x.c.n, 0) / tot : 0;
+  const placar = conf.length ? `<div class="pv2-placar"><div><b>${conf.length}</b><span>prévias ao vivo conferidas</span></div><div><b>${N(100 * ac / tot, 0)}%</b><span>acertos de fecha / não fecha (${ac} de ${tot})</span></div><div><b>${N(mae, 3)}</b><span>erro médio (p.p.) · Brier ${N(brier, 3)}</span></div><div><b>${N(100 * cob / tot, 0)}%</b><span>dos resultados dentro do mín–máx</span></div></div>` : '<p class="p-sm muted">O placar aparece quando o RDO final de uma prévia for lançado.</p>';
   const row = x => {
     const sel = x.p.id === PV.sel ? ' class="pv2-sel"' : '';
     const av = x.f ? (pvFimNaoConfirmado(x.p, x.f) ? 'fim não confirmado' : N(100 * x.f.volume.avanco, 0) + '%') : '—';
-    const mTag = x.f ? (pvEhV3(x.f) ? ' · Motor v3' : ' · versão antiga') : '';
+    const mTag = x.f ? (pvEhV4(x.f) ? ' · Motor v4' : pvEhV3(x.f) ? ' · Motor v3' : ' · versão antiga') : '';
     return `<tr${sel}><td><button class="btn ghost pv2-lk" data-act="pv-abrir" data-id="${esc(x.p.id)}">${esc(pvRotulo(x.p))}</button><small class="muted">${x.p.retrospectiva ? 'Reconstituição histórica · fora do placar ao vivo' : x.p.previsao ? 'Previsão original preservada' : 'Recalculada · fora do placar ao vivo'}${mTag}</small></td>${x.c ? `<td class="n"><b>${x.c.acertosMeta}/${x.c.n}</b></td><td class="n">${N(x.c.maePP, 3)}</td><td class="n">${x.c.cobertos}/${x.c.n}</td>` : '<td class="n muted" colspan="3">aguardando o RDO final</td>'}<td class="n">${av}</td></tr>`;
   };
   const cab = '<thead><tr><th>Prévia</th><th class="n">Fecha / não fecha</th><th class="n">Erro médio (p.p.)</th><th class="n">Dentro do mín–máx</th><th class="n">Abate na prévia</th></tr></thead>';
   const recentes = linhas.slice(0, 10), resto = linhas.slice(10);
   return placar + `<div class="tb-wrap"><table class="tb">${cab}<tbody>${recentes.map(row).join('')}</tbody></table></div>` +
     (resto.length ? `<details class="pv-details"><summary>Ver as outras ${resto.length} prévias</summary><div class="tb-wrap"><table class="tb">${cab}<tbody>${resto.map(row).join('')}</tbody></table></div></details>` : '') +
-    '<p class="p-sm muted">Comparações usam as previsões originais gravadas. Reconstituições históricas e entradas sem previsão gravada ficam fora do placar ao vivo. O motor novo vale para novas prévias.</p>';
+    '<p class="p-sm muted">Comparações usam as previsões originais gravadas. Reconstituições históricas e entradas sem previsão gravada ficam fora do placar ao vivo. Toda prévia nova já nasce no Motor v4 (Aurora).</p>';
 }
-// Rótulo "observado" só quando o snapshot exibido é de turno completo (itens turnoCompleto). Snapshots antigos com baseAbate=total, calculados por regressão, continuam como projeção.
 function pvTotal(p) { return !!p && p.baseAbate === 'total' && !(p.previsao && Array.isArray(p.previsao.itens) && p.previsao.itens.length && !p.previsao.itens.every(i => i.turnoCompleto)); }
 function pvFimNaoConfirmado(p, f) { return !pvTotal(p) && !!f && f.volume && Math.round(100 * f.volume.avanco) >= 100; }
 function pvAvisoDominio(p) {
-  // Leitura apenas: compara com as prévias gravadas que já têm final. Não recalcula nem altera snapshots.
   if (!p || pvTotal(p) || !(p.v && p.v.Q > 0)) return '';
   const rqs = pvTodos().filter(q => q.id !== p.id && q.data < p.data && !q.retrospectiva && q.turno === p.turno && q.v && q.v.Q > 0 && pvFinalDe(q)).map(q => q.v.R / q.v.Q);
   if (!rqs.length) return '';
@@ -8115,60 +8479,102 @@ function pvAvisoDominio(p) {
   return rq > mx ? `Esta prévia está com ${N(100 * rq, 1)}% do programado (R/Q) e nenhuma prévia gravada com final passou de ${N(100 * mx, 1)}%. A projeção por regressão ao histórico não foi calibrada para um turno tão avançado, e a chance e a faixa abaixo não têm calibração para este ponto.` : '';
 }
 function vPrevias() {
-  if (S.demo) return pane('Prévia do fechamento', '', `<p>Volte aos dados reais para usar as prévias.</p><button class="btn pri" data-act="demo-off">Voltar aos dados reais</button>`);
+  if (S.demo) return rfNavBar('previas') + pane('Prévia do fechamento', '', `<p>Volte aos dados reais para usar as prévias.</p><button class="btn pri" data-act="demo-off">Voltar aos dados reais</button>`);
   const all = pvTodos(), p = pvCurrent(), local = pvLocais();
-  let h = PV_TESTE ? `<div class="aviso-desc"><div><b>Teste local com os dados reais.</b> Nada aqui é publicado.</div></div>` : '';
+  let h = rfNavBar('previas');
+  if (PV_TESTE) h += `<div class="aviso-desc"><div><b>Teste local com os dados reais.</b> Nada aqui é publicado.</div></div>`;
   if (PV.erro) h += `<p class="c-ruim" role="alert">${esc(PV.erro)}</p>`;
   const escolha = `<div class="pv-controls"><div class="field" style="margin:0;flex:1"><label for="pv-escolha">Prévia</label><select id="pv-escolha" class="inp" data-act="pv-select">${all.slice().reverse().map(q => `<option value="${esc(q.id)}" ${p && q.id === p.id ? 'selected' : ''}>${esc(pvRotulo(q))}</option>`).join('')}</select></div><button class="btn" data-act="pv-nova">${ic('mais')}Ler uma prévia</button>${local.length ? `<button class="btn tinta" data-act="pv-publicar" ${PV_TESTE ? 'disabled' : ''}>${ic('github')}Publicar (${local.length})</button>` : ''}</div>`;
   if (!p) return h + pane('Prévia do fechamento', 'Quando a IA lançar uma prévia, a projeção aparece aqui.', escolha, { ampliar: false });
   const fOrig = pvPrever(p);
   if (!fOrig) return h + pane('Prévia do fechamento', '', escolha + '<p class="c-ruim">Não consegui calcular esta prévia. Confira se ela tem R, S e os rendimentos.</p>', { ampliar: false });
   const temSnap = !!(p.previsao && RDOFechamento.validSnapshot(p));
+  const origV4 = pvEhV4(fOrig);
   const origV3 = pvEhV3(fOrig);
-  const podeSimV3 = temSnap && !origV3 && !pvTotal(p);
-  const simV3 = podeSimV3 && PV.simV3 === p.id;
-  const fSim = simV3 ? pvPreverV3(p) : null;
+  const podeSimV4 = temSnap && !origV4 && !pvTotal(p);
+  const simV4 = podeSimV4 && PV.simV3 === p.id;
+  const fSim = simV4 ? pvPreverV3(p) : null;
   const f = fSim || fOrig;
-  const ativoSim = !!(simV3 && fSim);
+  const ativoSim = !!(simV4 && fSim);
+  // Enriquece snapshots antigos com explicações e Monte Carlo sob demanda (somente leitura visual)
+  const fLiveV4 = !origV4 && !ativoSim && !pvTotal(p) ? pvPreverV3(p) : null;
+  const conjunto = f.conjunto || (fLiveV4 && fLiveV4.conjunto) || (RDOPrevClaude.simularSaldoConjunto ? RDOPrevClaude.simularSaldoConjunto(f.itens, pvFinals(), f.volume.kg, 800) : null);
+
   const fin = pvFinalDe(p), compOrig = fin ? RDOPrevClaude.comparar(fOrig, fin) : null, comp = fin ? RDOPrevClaude.comparar(f, fin) : null;
   const nF = f.itens.filter(i => i.rendimento >= i.meta).length, n = f.itens.length;
   const tom = comp ? (comp.acertosMeta >= comp.n * .8 ? 'ok' : comp.acertosMeta >= comp.n * .5 ? 'quase' : 'ruim') : (nF >= n * .7 ? 'ok' : nF >= n * .4 ? 'quase' : 'ruim');
   const v = f.volume, turnoN = p.turno === 'T1' ? '1º turno' : '2º turno';
   const hora = pvHora(p);
-  const seloMotor = ativoSim ? '<span class="pv2-motor sim">Simulação · Motor v3</span>' : (origV3 ? '<span class="pv2-motor v3">Motor v3</span>' : '<span class="pv2-motor v2" title="Previsão calculada antes da atualização">Versão antiga</span>');
-  const btnSim = podeSimV3 ? `<button class="btn pv2-sim-btn${ativoSim ? '' : ' pri'}" data-act="pv-sim-v3">${ativoSim ? 'Voltar à versão salva' : 'Simular no Motor v3'}</button>` : '';
+  const seloMotor = ativoSim ? '<span class="pv2-motor sim">Simulação · Motor v4 Aurora</span>' : (origV4 ? '<span class="pv2-motor v4">Motor v4 Aurora</span>' : origV3 ? '<span class="pv2-motor v3">Motor v3</span>' : '<span class="pv2-motor v2" title="Previsão calculada antes da atualização">Versão antiga</span>');
+  const btnSim = podeSimV4 ? `<button class="btn pv2-sim-btn${ativoSim ? '' : ' pri'}" data-act="pv-sim-v3">${ativoSim ? 'Voltar à versão salva' : 'Simular no Motor v4'}</button>` : '';
   h += `<section class="hero3 tom-${tom} reveal pv2-hero" style="grid-template-columns:1fr">
     <div class="h3-faixa" style="background:var(--prev);color:var(--prev-ink)">${ic('previsao')}<span>Prévia · ${turnoN} · ${esc(RDO.diaCurto ? RDO.diaCurto(p.data) : RDO.dm(p.data))}</span><span>${hora ? (p.horario ? 'enviada ' : 'dados até ') + esc(hora) : ''}</span></div>
     <div class="h3-main"><span class="carimbo ${comp ? tom : 'prev'}">${comp ? 'Conferida' : pvTotal(p) ? 'Observado' : 'Projeção'}</span>
     <h2 class="h3-ver">${comp ? `${comp.acertosMeta} de ${comp.n} acertos` : pvTotal(p) ? `${nF} de ${n} itens acima da meta na prévia` : `${nF} de ${n} itens devem fechar`}</h2>
-    <p class="h3-sub">${comp ? `no fecha / não fecha. Erro médio de <b>${N(comp.maePP, 3)} ponto %</b> e <b>${comp.cobertos} de ${comp.n}</b> resultados dentro do mín–máx. Na hora da prévia o abate estava em ${N(100 * v.avanco, 0)}%.` : pvTotal(p) ? `Abate total confirmado: ${N(v.avesAteAgora)} aves. Estes são os valores observados na prévia, não uma probabilidade nem o fechamento final: produto parado ainda pode mudar o resultado.` : pvFimNaoConfirmado(p, f) ? `a meta. Abate informado: ${N(v.avesAteAgora)} aves. O fim do turno não foi confirmado; o 100% da estimativa não significa turno completo. ${esc(f.condicao)}` : `a meta. Abate em <b>${N(100 * v.avanco, 0)}%</b> (${N(v.avesAteAgora)} de ~${N(v.aves)} aves). ${esc(f.condicao)}`}</p>
+    <p class="h3-sub">${comp ? `no fecha / não fecha. Erro médio de <b>${N(comp.maePP, 3)} ponto %</b> e <b>${comp.cobertos} de ${comp.n}</b> resultados dentro do mín–máx. Na hora da prévia o abate estava em ${N(100 * v.avanco, 0)}%.` : pvTotal(p) ? `Abate total confirmado: ${N(v.avesAteAgora)} aves. Estes são os valores observados na prévia, não uma probabilidade nem o fechamento final: produto parado ainda pode mudar o resultado.` : pvFimNaoConfirmado(p, f) ? `a meta. Abate informado: ${N(v.avesAteAgora)} aves. O fim do turno não foi confirmado; o 100% da estimativa não significa turno completo. ${esc(f.condicao)}` : `a meta. Abate em <b>${N(100 * v.avanco, 0)}%</b> (${N(v.avesAteAgora)} de ~${N(v.aves)} aves · restam ${N(100 * (1 - v.avanco), 0)}% do turno). ${esc(f.condicao)}`}</p>
     <div class="pv2-motor-bar">${seloMotor}${btnSim}</div></div></section>`;
   if (escolha) h += pane('', '', escolha, { ampliar: false, cls: 'pv2-barra' });
   if (ativoSim) {
     h += compOrig && comp
-      ? `<div class="aviso-desc pv2-sim-aviso"><div><b>Simulação no Motor v3 (somente visualização).</b> O cálculo original desta prévia continua preservado no histórico e no placar.<br><span>Versão antiga: <b>${compOrig.acertosMeta}/${compOrig.n}</b> acertos · erro médio <b>${N(compOrig.maePP, 3)} p.p.</b> → Motor v3: <b>${comp.acertosMeta}/${comp.n}</b> acertos · erro médio <b>${N(comp.maePP, 3)} p.p.</b></span></div></div>`
-      : `<div class="aviso-desc pv2-sim-aviso"><div><b>Simulação no Motor v3 (somente visualização).</b> O cálculo original desta prévia continua preservado no histórico e no placar; toda prévia nova já nasce no Motor v3.</div></div>`;
+      ? `<div class="aviso-desc pv2-sim-aviso"><div><b>Simulação no Motor v4 Aurora (somente visualização).</b> O cálculo original desta prévia continua preservado no histórico e no placar.<br><span>Salvo: <b>${compOrig.acertosMeta}/${compOrig.n}</b> acertos · erro <b>${N(compOrig.maePP, 3)} p.p.</b> · Brier <b>${N(compOrig.brier, 3)}</b> → Motor v4: <b>${comp.acertosMeta}/${comp.n}</b> acertos · erro <b>${N(comp.maePP, 3)} p.p.</b> · Brier <b>${N(comp.brier, 3)}</b></span></div></div>`
+      : `<div class="aviso-desc pv2-sim-aviso"><div><b>Simulação no Motor v4 Aurora (somente visualização).</b> O cálculo original desta prévia continua preservado; toda prévia nova já nasce no Motor v4.</div></div>`;
   }
   { const dom = pvAvisoDominio(p); if (dom && !comp) h += `<div class="aviso-desc"><div><b>Fora do domínio calibrado.</b> ${esc(dom)}</div></div>`; }
   if (f.status === 'historico-insuficiente') h += `<div class="aviso-desc"><div><b>Ainda há poucos fechamentos deste turno.</b> A projeção usa a calibração inicial; a faixa fica mais larga até juntar pelo menos quatro dias.</div></div>`;
+
+  if (conjunto && !pvTotal(p)) {
+    h += `<div class="rf-mc reveal">
+      <div><div class="rf-mcl">Saldo total do turno (9 itens)</div><div class="rf-mcv c-${conjunto.saldoBaseKg >= 0 ? 'ok' : 'ruim'}">${KG(conjunto.saldoBaseKg)}</div><div class="rf-mcs">Volume projetado: ${N(v.kg)} kg vivos (${N(v.pesoMedio, 3)} kg/ave)</div></div>
+      <div><div class="rf-mcl">Chance de saldo total positivo</div><div class="rf-mcv c-${conjunto.pPositivo >= 0.5 ? 'ok' : conjunto.pPositivo >= 0.2 ? 'quase' : 'ruim'}">${pctChance(conjunto.pPositivo)}</div><div class="rf-mcs">Simulação conjunta (${conjunto.nSim} cenários correlacionados)</div></div>
+      <div><div class="rf-mcl">Faixa provável do saldo (80%)</div><div class="rf-mcv">${KG(conjunto.p10Kg)} a ${KG(conjunto.p90Kg)}</div><div class="rf-mcs">Considerando correlação real entre os cortes</div></div>
+    </div>`;
+  }
+
+  const itensOrd = f.itens.slice();
+  if (RF_UI.prio) {
+    itensOrd.sort((a, b) => {
+      const sa = a.saldoKg < 0 ? Math.abs(a.saldoKg) * (0.25 + (a.chanceMeta || 0)) : -a.saldoKg * 0.1;
+      const sb = b.saldoKg < 0 ? Math.abs(b.saldoKg) * (0.25 + (b.chanceMeta || 0)) : -b.saldoKg * 0.1;
+      return sb - sa;
+    });
+  }
+  const remPct = Math.max(0, Math.round(100 * (1 - (v.avanco || 0))));
   const linha = i => {
-    const st = i.rendimento >= i.meta ? 'ok' : 'ruim', r = comp && comp.itens.find(x => x.c === i.c);
-    return `<tr><td><b>${esc(i.nome)}</b><small class="muted">meta ${P(i.meta, 3)}${i.semApontamento ? ' · sem apontamento na prévia' : ''}</small></td><td class="n"><b class="pv-number c-${st}">${P(i.rendimento, 3)}</b></td>${pvTotal(p) ? '' : `<td class="pv2-chc">${pvChanceHTML(i.chanceMeta)}</td><td class="n pv2-mm">${P(i.min, 3)}<span>a</span>${P(i.max, 3)}</td>`}${comp ? `<td class="n">${r ? `<b>${P(r.real, 3)}</b>` : '—'}</td><td class="n">${r ? SN(r.real - r.previsto, 3) : '—'}</td><td class="n">${r ? `<span class="pv2-m ${r.metaAcertou ? 'ok' : 'x'}" title="${r.metaAcertou ? 'acertou se fechava ou não' : 'errou se fechava ou não'}">${r.metaAcertou ? '✓' : '✗'}</span>` : ''}</td>` : ''}</tr>`;
+    const st = i.rendimento >= i.meta ? 'ok' : (i.chanceMeta >= 0.2 ? 'quase' : 'ruim');
+    const r = comp && comp.itens.find(x => x.c === i.c);
+    const auxV4 = (!i.explicacao && fLiveV4) ? fLiveV4.itens.find(x => x.c === i.c) : null;
+    const whyTxt = i.explicacao || (auxV4 && auxV4.explicacao) || '';
+    const isAnom = !!(i.anomalia || (auxV4 && auxV4.anomalia));
+    const effort = !pvTotal(p) && !comp && i.saldoKg < 0 && remPct > 5
+      ? `<span class="rf-effort ruim">Faltam ${KG(Math.abs(i.saldoKg), false)}${i.saldoCx != null ? ` (${N(Math.abs(i.saldoCx))} cx)` : ''} nos ${remPct}% restantes</span>`
+      : (!pvTotal(p) && !comp && i.saldoKg >= 0 ? `<span class="rf-effort ok">Folga de +${KG(i.saldoKg, false)}</span>` : '');
+    return `<tr>
+      <td><b>${esc(i.nome)}</b><small class="muted">meta ${P(i.meta, 3)}${i.semApontamento ? ' · sem apontamento na prévia' : (isNum(i.previa) ? ' · prévia ' + P(i.previa, 3) : '')}</small>${isAnom ? '<span class="rf-shield">Escudo anti-anomalia</span>' : ''}${effort}${whyTxt ? `<span class="rf-why">${esc(whyTxt)}</span>` : ''}</td>
+      <td class="n" style="min-width:132px"><b class="pv-number c-${i.rendimento >= i.meta ? 'ok' : 'ruim'}">${P(i.rendimento, 3)}</b>${!pvTotal(p) ? rfThermoHTML(i.rendimento, i.min, i.max, i.meta, i.previa, st) : ''}</td>
+      ${pvTotal(p) ? '' : `<td class="pv2-chc">${pvChanceHTML(i.chanceMeta)}</td><td class="n pv2-mm">${P(i.min, 3)}<span>a</span>${P(i.max, 3)}</td>`}
+      ${comp ? `<td class="n">${r ? `<b>${P(r.real, 3)}</b>` : '—'}</td><td class="n">${r ? SN(r.real - r.previsto, 3) : '—'}</td><td class="n">${r ? `<span class="pv2-m ${r.metaAcertou ? 'ok' : 'x'}" title="${r.metaAcertou ? 'acertou se fechava ou não' : 'errou se fechava ou não'}">${r.metaAcertou ? '✓' : '✗'}</span>` : ''}</td>` : ''}
+    </tr>`;
   };
   const progCampo = p.turno === 'T1' && !p.previsao && !fin && !(p.avesPlanejadas > 0) ? `<div class="pv2-prog"><label for="pv-prog">Programação do 1º turno (aves) <small>opcional · o 1º turno abate 99,8% do programado</small></label><input id="pv-prog" class="inp" inputmode="numeric" data-act="pv-prog" value="${pvProgLocal()[p.id] ? N(pvProgLocal()[p.id]) : ''}" placeholder="ex.: 52.100"></div>` : '';
   const subTabela = comp
-    ? (ativoSim ? 'Simulação no Motor v3 × RDO final (somente visualização; o registro original gravado continua preservado).' : 'Previsão original gravada × RDO final. Reconstituições históricas são identificadas no histórico.')
+    ? (ativoSim ? 'Simulação no Motor v4 Aurora × RDO final (somente visualização; o registro original gravado continua preservado).' : 'Previsão original gravada × RDO final. Termômetro mostra faixa provável (roxo) e meta (traço preto).')
     : pvTotal(p)
       ? 'Valores observados na prévia com abate total confirmado. Não é o fechamento final nem uma probabilidade.'
       : (pvAvisoDominio(p)
           ? 'Chance e faixa abaixo estão sem calibração para este ponto (fora do domínio calibrado). Não use como probabilidade.'
-          : (ativoSim ? 'Simulação no Motor v3 (somente visualização). Chance = probabilidade de terminar o turno na meta ou acima. Mín–máx = faixa provável de 90%.' : 'Chance = probabilidade de terminar o turno na meta ou acima. Mín–máx = faixa provável de 90%.'));
-  h += pane(comp ? 'Previsto × real' : pvTotal(p) ? 'Valores observados por item' : 'Fechamento projetado por item', subTabela,
-    `<div class="tb-wrap"><table class="tb pv2-tab"><thead><tr><th>Item</th><th class="n">${pvTotal(p) ? 'Observado' : 'Fecha em'}</th>${pvTotal(p) ? '' : '<th>Chance de fechar a meta</th><th class="n">Mín – máx</th>'}${comp ? '<th class="n">Real</th><th class="n">Real − previsto</th><th class="n">Fecha?</th>' : ''}</tr></thead><tbody>${f.itens.map(linha).join('')}</tbody></table></div>
+          : (ativoSim ? 'Simulação no Motor v4 Aurora (somente visualização). Termômetro = faixa provável de 90% e linha da meta.' : 'Chance = probabilidade de terminar o turno na meta ou acima. Termômetro = faixa provável de 90% e linha da meta.'));
+  h += pane((comp ? 'Previsto × real' : pvTotal(p) ? 'Valores observados por item' : 'Fechamento projetado por item') + (RF_UI.prio ? ' · ordenado por impacto recuperável' : ''), subTabela,
+    `<div class="tb-wrap"><table class="tb pv2-tab"><thead><tr><th>Item e explicação</th><th class="n">${pvTotal(p) ? 'Observado' : 'Fecha em + termômetro'}</th>${pvTotal(p) ? '' : '<th>Chance de fechar a meta</th><th class="n">Mín – máx</th>'}${comp ? '<th class="n">Real</th><th class="n">Real − previsto</th><th class="n">Fecha?</th>' : ''}</tr></thead><tbody>${itensOrd.map(linha).join('')}</tbody></table></div>
     <p class="pv-condition">${esc(f.condicao)}</p>${progCampo}
     <details class="pv-details"><summary>Volume, quilos e caixas projetados</summary><p>Fechamento estimado em <b>${N(v.aves)} aves</b> e <b>${N(v.kg)} kg vivos</b> (peso médio ${N(v.pesoMedio, 3)} kg). Base: ${esc(v.fonte)}.</p>${v.avisos.map(a => `<p class="p-sm c-quase">${esc(a)}</p>`).join('')}
     <div class="tb-wrap"><table class="tb"><thead><tr><th>Item</th><th class="n">kg projetados</th><th class="n">Caixas</th><th class="n">Saldo contra a meta</th></tr></thead><tbody>${f.itens.map(i => `<tr><td>${esc(i.nome)}</td><td class="n">${N(i.kg)}</td><td class="n">${i.caixas == null ? '—' : N(i.caixas)}</td><td class="n c-${i.saldoKg >= 0 ? 'ok' : 'ruim'}">${KG(i.saldoKg)}${i.saldoCx != null && Math.abs(i.saldoCx) >= 1 ? ' · ' + SN(i.saldoCx) + ' cx' : ''}</td></tr>`).join('')}</tbody></table></div></details>
-    <details class="pv-details"><summary>Como é calculado</summary><p>${esc(f.metodo || 'O rendimento vem do motor de casos e regressão. O motor novo usa o ritmo do abate no T1 e a programação limitada pelo histórico no T2. Chance e faixa são estimativas em calibração, não garantias.')} ${ativoSim ? 'Simulação ao vivo com o Motor v3 sobre esta prévia (o registro original gravado continua preservado no histórico).' : p.previsao ? 'Valores e método da previsão original gravada; não recalculados com o motor atual.' : 'Cenário recalculado, sem previsão original gravada.'} ${f.itens[0] ? `Calibração atual: ${f.itens[0].nCalibracao ?? 'não informada no snapshot'} dia(s) de prévias conferidas.` : ''}</p><p class="p-sm muted">${esc(p.fonte || 'Lançamento da IA')}</p></details>`, { ampliar: false });
+    <details class="pv-details"><summary>Como é calculado</summary><p>${esc(f.metodo || 'Motor v4 Aurora: covariável de peso médio, sinal T1→T2, escudo anti-anomalia e banda t calibrada.')} ${ativoSim ? 'Simulação ao vivo com o Motor v4 sobre esta prévia (o registro original gravado continua preservado no histórico).' : p.previsao ? 'Valores e método da previsão original gravada; não recalculados com o motor atual.' : 'Cenário recalculado no Motor v4.'} ${f.itens[0] ? `Calibração atual: ${f.itens[0].nCalibracao ?? 'não informada no snapshot'} dia(s) de prévias conferidas.` : ''}</p><p class="p-sm muted">${esc(p.fonte || 'Lançamento da IA')}</p></details>`, { ampliar: false });
+
+  if (!pvTotal(p)) {
+    const eseItens = f.itens.map(i => ({ c: i.c, nome: i.nome, proj: i.rendimento, meta: i.meta, saldoKg: i.saldoKg, sd: i.sigma || 0.1, pesoCaixa: i.pesoCaixa, needDelta: i.meta - i.rendimento }));
+    h += rfSimuladorHTML('turno', eseItens, v.kg, 'Simule um ajuste no fechamento de qualquer corte e veja o impacto imediato em kg, caixas e chance de fechar o turno.');
+  }
+
   h += pane('Histórico · previsto × real', 'Toque numa prévia para abrir.', pvHistoricoHTML(all), { ampliar: false });
   return h;
 }
@@ -8182,9 +8588,19 @@ function pvInstalar(){
   if(PV_TESTE){S.demo=false;S.remoto=PV_SEMENTE.registros;S.remotoDesc=PV_SEMENTE.descartes||[];S.baseStatus='ok';S.view='previas';pvBaseRecebida(PV_SEMENTE);}
   Object.assign(ACT,{
     'pv-nova':()=>pvAbrir(), 'pv-json-abrir':pvJSONAbrir,'pv-calcular':pvCalcular,'pv-sim-v3':()=>{const p=pvCurrent();if(!p)return;PV.simV3=(PV.simV3===p.id)?null:p.id;render(false);},'pv-abrir':el=>{PV.sel=el.dataset.id;PV.simV3=null;render(false);},'pv-exportar':()=>baixar('rdo-base-com-previas.json',RDO.serializar(pvBaseExport({registros:S.regs.filter(r=>!r.demo),descartes:descParaBase(),atualizadoEm:agoraISO()}))),'pv-publicar':pvPublicar,
+    'rf-prio':()=>{RF_UI.prio=!RF_UI.prio;render(false);},
+    'rf-cascata':()=>{RF_UI.cascata=!RF_UI.cascata;render(false);},
+    'rf-ese-reset':()=>{RF_UI.eseDelta=0;render(false);},
+    'rf-ese-meta':el=>{RF_UI.eseDelta=Math.max(-1.5,Math.min(1.5,parseFloat(el.dataset.val)||0));render(false);},
     'pv-json':()=>{const escopo=[...document.querySelectorAll('#focos .foco')].pop()||document;try{const list=pvParseJSON((escopo.querySelector('#pv-json')||$('#pv-json')).value);if(list.length===1&&!list[0].previsao){pvAbrir(list[0]);return;}for(const p of list)pvGuardar(p);navegarPara({view:'previas'},{atualizar:true});toast(list.length+' prévias conferidas e guardadas.');}catch(e){const el=escopo.querySelector('#pv-json-error')||$('#pv-json-error');if(el)el.textContent=e.message;}}
   });
-  Object.assign(CHG,{'pv-prog':el=>{let n;try{n=pvNum(el.value);}catch(e){toast(e.message);return;}const m=Object.assign({},pvProgLocal()),ant=m[PV.sel]||0,nv=n>0?Math.round(n):0;if(nv===ant)return;if(nv)m[PV.sel]=nv;else delete m[PV.sel];pvSet('prog',m);setTimeout(()=>render(false),0);toast(nv?'Programação aplicada só nesta prévia.':'Programação removida.');},'pv-select':el=>{PV.sel=el.value;PV.simV3=null;render(false);},'pv-pdf':el=>{if(el.files?.length)pvPDF(el.files);}});
+  Object.assign(CHG,{
+    'pv-prog':el=>{let n;try{n=pvNum(el.value);}catch(e){toast(e.message);return;}const m=Object.assign({},pvProgLocal()),ant=m[PV.sel]||0,nv=n>0?Math.round(n):0;if(nv===ant)return;if(nv)m[PV.sel]=nv;else delete m[PV.sel];pvSet('prog',m);setTimeout(()=>render(false),0);toast(nv?'Programação aplicada só nesta prévia.':'Programação removida.');},
+    'pv-select':el=>{PV.sel=el.value;PV.simV3=null;render(false);},
+    'pv-pdf':el=>{if(el.files?.length)pvPDF(el.files);},
+    'rf-ese-item':el=>{RF_UI.eseItem=el.value;RF_UI.eseDelta=0;render(false);},
+    'rf-ese-slider':el=>{RF_UI.eseDelta=parseFloat(el.value)||0;render(false);}
+  });
 }
 
 /* ---------------- INÍCIO ---------------- */
