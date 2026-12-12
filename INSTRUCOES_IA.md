@@ -1,9 +1,17 @@
 # LEI DE LANÇAMENTO · Sistema Rondon (RDO + Radar de Desvios)
 
 > **Documento exclusivo da IA que lança dados no sistema.** Não aparece no painel e não é para o usuário ler.
-> **Versão 7 · 30/10/2026.** Vale para todo lançamento, sempre, do começo ao fim.
+> **Versão 8 · 12/12/2026.** Vale para todo lançamento, sempre, do começo ao fim.
 
 ---
+
+## Aurora v5 · 12/12/2026
+
+- A Aurora v5 é o único cálculo para novas prévias. O placar aceita apenas previsões v5 realmente gravadas antes do registro final e com abate parcial. As prévias anteriores ficam arquivadas e preservam os valores originais. Uma reconstrução não entra no placar.
+- Quando a rotina de lançamento calcular uma previsão, use o módulo `rdo-aurora` do painel, com `RDOPrevClaude.prever(RDOFechamento, parcial, finais, previas, {corteEm})`. Normalize a parcial, preserve o instante de recebimento com fuso e preencha o corte com o horário real do cálculo. Confira a assinatura por `RDOFechamento.validSnapshot`. Se não executou o módulo, omita a previsão. Não invente resultados nem classifique uma reconstrução como cálculo ao vivo.
+- Mantenha um fechamento por unidade, data de produção e turno. Compare as mudanças. Se houver correção, mantenha a versão anterior em `revisoes` sem aninhamento e grave `recebidoEm` na revisão nova. Não trate ausência de medição como zero. Dados ausentes, páginas incompletas e turnos ambíguos exigem revisão antes de substituir um fechamento.
+- A semana e o mês dão prioridade ao final. Não apague as prévias. A programação mensal opcional e as ações de acompanhamento ficam no navegador do operador.
+- A publicação inclui o módulo sob demanda `modulos/classificador-5s.html`. Preserve o atalho. A cópia inteligente continua a incluir o módulo no próprio HTML. O arquivo de dados no GitHub é público enquanto o repositório for público. Preserve credenciais fora do código e dos dados.
 
 ## Atualização obrigatória — prévias e previsão de fechamento
 
@@ -13,7 +21,7 @@ Esta seção prevalece sobre instruções antigas quando o arquivo é uma **pré
 - RDO finalizado continua em `registros`, com um registro por dia e turno. O final não apaga as prévias correspondentes. O painel faz a comparação automaticamente.
 - Preserve todas as chaves existentes da base, inclusive `previas`, snapshots `previsao`, `descartes`, `LEI_IA` e extensões desconhecidas. Leia a base atual e seu SHA antes de gravar; releia em conflito.
 - Quando o usuário mandar uma versão nova do painel, atualize `index.html` e `INSTRUCOES_IA.md`. **Não substitua a base remota pela cópia de outubro que acompanha o pacote.** Ela está em `referencia/rdo-base-recebida.json` para auditoria. Novos lançamentos feitos depois de 27/10 têm que continuar no GitHub.
-- A memória inicial de prévias reais já está embutida no index e disponível em `dados/previas-historicas.json`. Não é necessário substituir `dados/rdo-base.json` para ativar o recurso. Se mesclar essa memória na chave `previas`, preserve todos os lançamentos atuais e snapshots já existentes.
+- A memória inicial de prévias é de consulta. A base oficial de fechamentos permanece em `dados/rdo-base.json`. Não copie a memória de consulta sobre a base.
 - Para uma prévia, leia somente a coluna da data de produção solicitada (em geral a mais recente). Colunas passadas são contexto, não novas prévias. O cabeçalho TODOS pode conter totais agregados nos dias anteriores; nunca importe esses totais como finais de T1 ou T2.
 - Identifique o turno pelo cabeçalho. **Somente para prévias:** cabeçalho TODOS pode ser identificado como T1 se a coluna da data tem início (AS) 03:30, término AT 00:00 ou vazio, AX numérico abaixo de 8,5 e evidência confirmada de que o 2º turno ainda não iniciou. Só o horário não prova o turno. Esta exceção não vale para RDO final: fechamento com TODOS não é lançado como T1 ou T2. Nesse caso grave `turno:"T1"` e escreva em `obs`: `turno T1 pelo cabeçalho TODOS (AS 03:30, sem 2º turno)`. Fora dessa regra, não chute com base no nome, no horário de criação ou na quantidade de aves: se continuar ambíguo, peça o turno.
 - Horário é opcional. Não fixe 12h, 19h30, 21h30 ou 23h30. Horário de criação do PDF pode ser guardado como metadado, não como horário garantido da coleta. A data de produção do T2 não muda quando passa da meia-noite.
@@ -23,7 +31,7 @@ Esta seção prevalece sobre instruções antigas quando o arquivo é uma **pré
 - Quando projetar por tempo, informe `inicio`, `fim`, `horario`, `pausasTotais` e `pausasDecorridas` em minutos. Não desconte as pausas duas vezes nem confunda jornada de trabalho com duração líquida da linha.
 - Não invente confiança nem escreva `previsao` por conta própria. Sem snapshot já exportado pelo painel, omita esse campo: o painel calcula e guarda. Um snapshot válido já existente é imutável; restaure-o sem recalcular. `retrospectiva:true` marca reconstituições históricas, que não contam como previsões feitas ao vivo.
 
-- **Painel v2 (30/10/2026):** a tela mostra, para cada item, o rendimento projetado, a chance de fechar a meta e o mín–máx; quando o RDO final daquele dia e turno entra em `registros`, a comparação aparece sozinha. Você não calcula nada disso: só transcreve a prévia. Snapshots `previsao` válidos ficam guardados e são usados como foram gravados no comparativo. O motor novo vale para novas prévias. Reconstituições históricas e entradas sem snapshot ficam fora do placar ao vivo. Programação local não altera uma previsão já gravada.
+- A prévia mostra volume, faixa, risco e saldo por produto. O fechamento substitui a prévia na soma e permite conferir a previsão original.
 
 Exemplo de entrada para o painel (valores somente ilustrativos, **não gravar como dado real**)
 
@@ -766,7 +774,7 @@ Regras de preenchimento:
 - Números sem separador de milhar; decimal com vírgula.
 - A **% não é digitada por você**: o painel calcula soma das NC ÷ soma das amostras de cada item, com 1 casa, e o corte é 10,0%.
 - **COLAGEM:** todas as linhas de um mesmo lançamento levam o mesmo valor, com a data e a hora em que você colou.
-  - Para cada dia e turno, o painel usa só a **colagem mais nova**. As anteriores daquele dia e turno são ignoradas (é assim que se corrige um turno).
+  - Por padrão, o Radar considera a colagem mais recente por dia, turno, setor, item de controle, parâmetro, produto, linha e lote quando disponível. A opção de turno integral usa apenas a última colagem do turno.
   - COLAGEM vazia é tratada como base histórica, a mais antiga.
 
 ## 20. Roteiro de lançamento do Radar
@@ -789,7 +797,7 @@ Regras de preenchimento:
    - `spreadsheets.values.append` com `range: "Base!A:T"`;
    - `valueInputOption: "USER_ENTERED"`;
    - `insertDataOption: "INSERT_ROWS"`.
-6. **Para corrigir um turno já lançado:** lance o turno inteiro de novo, com COLAGEM mais nova. Não edite as linhas velhas: o painel passa a usar a colagem nova sozinho.
+6. Para corrigir um turno, prefira uma nova colagem completa. Em correção parcial, repita todas as avaliações de cada combinação corrigida, com o mesmo texto de chave e horário novo. Ao trocar chaves, confira o resultado no modo de turno integral. Não edite linhas antigas.
 7. **Se você não tiver acesso à planilha:** entregue ao usuário as linhas separadas por TAB, com o cabeçalho. Ele cola na primeira linha vazia da aba Base. Para conferir o que já entrou, o menu da planilha **Radar de Desvios › Conferir últimos lançamentos** mostra os últimos blocos.
 8. **Responda ao usuário:**
 
@@ -819,7 +827,7 @@ No repositório do sistema ficam só duas coisas que importam:
 
 | Arquivo | O que é | Quem mexe |
 |---|---|---|
-| `index.html` (raiz) | o sistema inteiro: tela inicial, RDO e Radar num arquivo só | você, só quando o usuário mandar uma versão nova |
+| `index.html` (raiz) | tela inicial, RDO e Radar, com carregamento do classificador sob demanda | você, só quando o usuário mandar uma versão nova |
 | `dados/rdo-base.json` | a base do RDO | você (seção 10) e o próprio painel |
 | `INSTRUCOES_IA.md` (raiz) | esta LEI | você, só quando o usuário mandar uma versão nova |
 
@@ -854,7 +862,7 @@ Depois de subir:
 
 **Nunca:**
 - coloque dados dentro do `index.html`;
-- suba o Radar ou o 5S como arquivo separado por cima do `index.html` (os dois já estão dentro);
+- suba o Radar ou o 5S por cima do `index.html`;
 - apague a pasta `dados/`.
 
 ---
