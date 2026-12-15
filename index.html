@@ -19309,7 +19309,7 @@ if (typeof module !== 'undefined') module.exports = RECO;
   async function modulo5s() {
     var inline=texto('sistema-5s');
     if(inline.trim())return inline;
-    if(!pedido5s)pedido5s=fetch(new URL('modulos/classificador-5s.html?v=5.0.0',location.href))
+    if(!pedido5s)pedido5s=fetch(new URL('modulos/classificador-5s.html?v=5.1.0',location.href))
       .then(async function(r){if(!r.ok)throw Error();var html=await r.text();if(!html.includes('id="seedLearn"'))throw Error();return html;})
       .catch(function(e){pedido5s=null;throw e;});
     return pedido5s;
