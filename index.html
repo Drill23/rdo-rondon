@@ -10684,7 +10684,7 @@ button,a,.pchip,.leaf{-webkit-tap-highlight-color:transparent}
    ===================================================================== */
 .dos{grid-column:2;grid-row:2;z-index:30;display:flex;flex-direction:column;min-height:0;min-width:0;background:radial-gradient(1000px 500px at 80% -10%,rgba(36,67,196,.07),transparent 60%),var(--bg0);border-left:1px solid var(--line);clip-path:inset(0 0 0 0 round 0);transition:clip-path .55s cubic-bezier(.2,.8,.2,1),opacity .4s;position:relative}
 .dos.pop{animation:dospop .5s cubic-bezier(.2,.8,.2,1)}
-@keyframes dospop{from{opacity:0;transform:scale(.97) translateY(10px)}to{opacity:1;transform:none}}
+@keyframes dospop{from{opacity:0}to{opacity:1}}
 .dos.closing{opacity:0;pointer-events:none;transition:clip-path .42s cubic-bezier(.4,0,.2,1),opacity .42s}
 :root[data-theme="light"] .dos{background:radial-gradient(1000px 500px at 80% -10%,rgba(36,67,196,.06),transparent 60%),var(--bg0)}
 [data-narrow] .dos{grid-column:1;grid-row:2/5;border-left:0;padding-bottom:env(safe-area-inset-bottom)}
@@ -10848,10 +10848,10 @@ button,a,.pchip,.leaf{-webkit-tap-highlight-color:transparent}
 /* =====================================================================
    MODO APRESENTAÇÃO
    ===================================================================== */
-.pres{position:fixed;inset:0;z-index:300;display:grid;grid-template-rows:auto minmax(0,1fr) 3px auto;background:radial-gradient(1200px 700px at 72% -12%,rgba(36,67,196,.14),transparent 60%),radial-gradient(900px 640px at 8% 112%,rgba(122,79,208,.14),transparent 60%),#050913;color:var(--tx);opacity:0;transform:scale(.97);transition:opacity .45s ease,transform .6s cubic-bezier(.2,.8,.2,1),clip-path .7s cubic-bezier(.2,.8,.2,1);padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+.pres{position:fixed;inset:0;z-index:300;display:grid;grid-template-rows:auto minmax(0,1fr) 3px auto;background:radial-gradient(1200px 700px at 72% -12%,rgba(36,67,196,.14),transparent 60%),radial-gradient(900px 640px at 8% 112%,rgba(122,79,208,.14),transparent 60%),#050913;color:var(--tx);opacity:0;transform:none;transition:opacity .45s ease,transform .6s cubic-bezier(.2,.8,.2,1),clip-path .7s cubic-bezier(.2,.8,.2,1);padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
 :root[data-theme="light"] .pres{background:radial-gradient(1200px 700px at 72% -12%,rgba(36,67,196,.12),transparent 60%),radial-gradient(900px 640px at 8% 112%,rgba(106,78,230,.10),transparent 60%),#f2f5fb}
-.pres.from{clip-path:circle(0 at var(--ox,50%) var(--oy,50%))}
-.pres.on{opacity:1;transform:none;clip-path:circle(160% at var(--ox,50%) var(--oy,50%))}
+.pres.from{clip-path:none}
+.pres.on{opacity:1;transform:none;clip-path:none}
 .pres.off{opacity:0;transform:scale(.96);clip-path:circle(0 at var(--ox,50%) var(--oy,50%));transition:opacity .4s,transform .45s,clip-path .5s cubic-bezier(.4,0,.2,1)}
 .pr-top{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.75rem 1.3rem .2rem;font-size:.78rem;color:var(--tx3);min-width:0}
 .pr-brand{display:flex;align-items:center;gap:.55rem;min-width:0;white-space:nowrap;overflow:hidden}
@@ -15479,11 +15479,10 @@ if (typeof module !== 'undefined') module.exports = RECO;
     view.classList.add('focusing'); p.classList.add('focused');
     var fr = FOCUSFROM; FOCUSFROM = null;
     if (fr && ANIM) {
-      var host = view.getBoundingClientRect();
-      p.style.transformOrigin = '0 0';
-      p.style.transform = 'translate(' + (fr.x - host.left) + 'px,' + (fr.y - host.top) + 'px) scale(' + (fr.w / host.width) + ',' + (fr.h / host.height) + ')';
+      // Geometria final desde o primeiro quadro: o botão de restaurar
+      // não se desloca durante um segundo clique. Mantém a transição visual.
       p.style.opacity = '.6';
-      requestAnimationFrame(function () { requestAnimationFrame(function () { p.style.transition = 'transform .55s cubic-bezier(.2,.8,.2,1), opacity .4s'; p.style.transform = 'none'; p.style.opacity = '1'; }); });
+      requestAnimationFrame(function () { requestAnimationFrame(function () { p.style.transition = 'opacity .4s'; p.style.opacity = '1'; }); });
     }
   }
   var FOCUSFROM = null;
@@ -15778,6 +15777,7 @@ if (typeof module !== 'undefined') module.exports = RECO;
   function dosClose() {
     var el = $('#dos'); if (!retireLayer(el, 'closing', 420)) return;
     var o = ORIGIN; ORIGIN = null;
+    el.classList.remove('pop');
     if (o && ANIMOK()) { var r = el.getBoundingClientRect(); el.style.clipPath = 'inset(' + Math.max(0, o.y - r.top) + 'px ' + Math.max(0, r.right - o.x - o.w) + 'px ' + Math.max(0, r.bottom - o.y - o.h) + 'px ' + Math.max(0, o.x - r.left) + 'px round 14px)'; }
     var pc = $('#pchips'); if (pc) pc.style.visibility = '';
   }
@@ -15788,13 +15788,9 @@ if (typeof module !== 'undefined') module.exports = RECO;
     var fresh = !activeLayer('#dos', 'closing'), el = dosEnsure();
     if (fresh) {
       el.classList.remove('closing');
-      var o = ORIGIN;
-      if (o && ANIMOK()) {
-        var r = el.getBoundingClientRect();
-        el.style.transition = 'none';
-        el.style.clipPath = 'inset(' + Math.max(0, o.y - r.top) + 'px ' + Math.max(0, r.right - o.x - o.w) + 'px ' + Math.max(0, r.bottom - o.y - o.h) + 'px ' + Math.max(0, o.x - r.left) + 'px round 14px)';
-        el.offsetWidth; el.style.transition = ''; el.style.clipPath = 'inset(0 0 0 0 round 0)';
-      } else el.classList.add('pop');
+      // Animar a opacidade, não o recorte da janela. O recorte na raiz
+      // fazia o primeiro clique no botão Fechar atravessar para o painel abaixo.
+      if (ANIMOK()) el.classList.add('pop');
     }
     var d = S.d, t = S.turno, ts = TS(), v = DS.val(i, d, d, ts), pd = DS.prevDay(d, ts, true), pv = pd >= 0 ? DS.val(i, pd, pd, ts) : null;
     var st = pd < 0 ? 'none' : E.status(it, v, pv, S.band);

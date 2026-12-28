@@ -65,3 +65,25 @@ test('O cartão de insights não troca automaticamente enquanto o cursor está s
  assert.equal(rendered,1);
  assert.equal(ctx.DECK.i,0);
 });
+test('A abertura do dossiê não reduz a área clicável do botão Fechar',()=>{
+ const classes=new Set(),el={style:{},classList:{add:c=>classes.add(c),remove:c=>classes.delete(c)},getBoundingClientRect:()=>({top:0,left:0,bottom:600,right:800}),offsetWidth:800};
+ const ctx=vm.createContext({S:{ov:{t:'dossie',i:0}},DS:{items:[{}]},$:()=>null,activeLayer:()=>null,dosEnsure:()=>el,ORIGIN:{x:40,y:120,w:150,h:40},ANIMOK:()=>true});
+ vm.runInContext(slice('  function dosRender(first) {','    var d = S.d, t = S.turno, ts = TS()')+'}',ctx);
+ vm.runInContext('dosRender(true)',ctx);
+ assert.ok(classes.has('pop'));
+ assert.equal(el.style.clipPath,undefined);
+ const css=radar.match(/@keyframes dospop\{[^\n]+/)[0];
+ assert.doesNotMatch(css,/transform:/);
+});
+test('A abertura da apresentação mantém toda a área clicável',()=>{
+ const css=radar.match(/\.pres\.from\{[^\n]+/)[0];
+ assert.doesNotMatch(css,/clip-path:\s*circle\(0/);
+ assert.match(radar.match(/\.pres\.on\{[^\n]+/)[0],/clip-path:none/);
+});
+test('Ampliar painel não desloca o botão de restaurar durante a entrada',()=>{
+ const pnl={style:{},classList:{add(){}}}, view={querySelector:()=>pnl,classList:{add(){}},getBoundingClientRect:()=>({left:0,top:0,width:1000,height:600})};
+ const ctx=vm.createContext({S:{focus:'a'},LAY:{narrow:false},FOCUSFROM:{x:10,y:20,w:200,h:100},ANIM:true,requestAnimationFrame(){}});
+ vm.runInContext(slice('  function applyFocus(view) {','  var FOCUSFROM = null;'),ctx);
+ ctx.view=view;vm.runInContext('applyFocus(view)',ctx);
+ assert.equal(pnl.style.transform,undefined);
+});
