@@ -12033,6 +12033,72 @@ button,a,.pchip,.leaf{-webkit-tap-highlight-color:transparent}
 .rx-slider{display:flex;align-items:center;gap:.5rem;width:100%;margin:.25rem 0 .45rem;font-size:.74rem}
 .rx-slider input[type=range]{flex:1;accent-color:var(--acc)}
 @media(max-width:640px){.rx-r{grid-template-columns:minmax(0,1fr) 4rem 4.8rem}.rx-r .rx-t12{display:none}.rx-sim-row{grid-template-columns:minmax(0,1fr) 4.8rem 5.2rem}.rx-sim-row .rx-cx{display:none}}
+
+/* Raspagem · filtros e navegação independentes dos dias de anomalia */
+:root #side .navsec:not(.tree-btn){max-height:55%;overflow:auto;scrollbar-width:thin;scrollbar-color:#766d5c transparent;overscroll-behavior:contain}
+:root[data-theme] #side{overflow-y:auto}
+#app.rs-mode :is(.datenav,#scope,#turno,#scope2,#b-flt,#b-flt2,#b-pres,#b-pres2,#fbar,#deck,#deck-pill,.side-tree,.tree-btn){display:none!important}
+#app.rs-mode #side .navsec:not(.tree-btn){flex:1;max-height:none}
+[data-narrow] #app.rs-mode #top .ttl{display:block}
+[data-narrow] #app.rs-mode #top .ttl :is(.ttl-sub,.crumbs){display:none}
+[data-narrow] #app.rs-mode #subh::after{content:"Cortes · Dorsos";font-weight:800;white-space:nowrap}
+#app.rs-mode #main{padding-top:.85rem}
+.rs-root{height:100%;min-width:0;overflow:auto;padding:.2rem .75rem 1.2rem .15rem;overscroll-behavior:contain;container-type:inline-size;font-size:.94rem;line-height:1.4}
+.rs-root>*+*{margin-top:1.05rem}
+.rs-card{min-width:0;border:2.5px solid var(--ink);border-radius:var(--r);padding:1.15rem;background:var(--panel);box-shadow:3px 3px var(--sh)}
+.rs-root h2{font:900 1.2rem/1.25 var(--fontD);letter-spacing:-.015em}
+.rs-root h3,.rs-root label{font:700 .78rem/1.35 var(--fontM);letter-spacing:.04em;text-transform:uppercase}
+.rs-root strong{display:block;font:700 clamp(1.3rem,2.4cqw,2.3rem)/1.25 var(--fontM);margin:.55rem 0;overflow-wrap:anywhere}
+.rs-root small,.rs-root p{color:var(--tx2);line-height:1.5}
+.rs-root small{font-size:.85rem}
+.rs-root p{margin:.55rem 0}
+.rs-root summary{cursor:pointer;font-weight:750}
+.rs-root .rs-gold{background:var(--hl);color:var(--hlInk)}
+.rs-root .rs-gold small{color:var(--hlInk)}
+.rs-root .rs-high{background:var(--badbg);font-weight:bold}
+.rs-grid{display:grid;gap:1rem}
+.rs-two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.rs-three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.rs-four{grid-template-columns:repeat(4,minmax(0,1fr))}
+.rs-row,.rs-intro,.rs-share{display:flex;align-items:center;gap:.7rem;flex-wrap:wrap}
+.rs-intro{padding:clamp(1.5rem,4cqw,4rem);gap:4cqw;background:linear-gradient(115deg,var(--accbg),var(--panel) 62%)}
+.rs-intro>svg{width:18%;max-width:14rem;min-width:7rem}
+.rs-intro>div{flex:1;min-width:min(100%,19rem)}
+.rs-intro h3{color:var(--acc)}
+.rs-intro h2{font-size:clamp(1.65rem,3.2cqw,3rem);margin:.35rem 0}
+.rs-intro p{max-width:65ch;font-size:1rem;margin:.7rem 0 1.25rem}
+.rs-root .btn{min-height:2.55rem;font-size:.9rem;justify-content:center}
+.rs-root .btn svg{width:1.1rem;height:1.1rem}
+.rs-row h2{margin-right:auto}
+.rs-root label{display:grid;gap:.2rem;min-width:0}
+.rs-root :is(input,select){width:100%;min-width:0;min-height:2.55rem;border:1.7px solid var(--ink);padding:.3rem .5rem;border-radius:8px;background:var(--panel);font:650 .91rem var(--font);color:var(--tx)}
+[data-theme=dark] .rs-root input{color-scheme:dark}
+.rs-controls{align-items:flex-end}
+.rs-controls label{flex:1 1 7rem}
+.rs-controls label:has(input){flex-basis:10rem}
+.rs-notice{padding:.85rem 1.1rem}
+.rs-share{justify-content:space-between;margin:.75rem 0 .3rem;gap:.1rem;font-size:.86rem}
+.rs-share span{font:700 .82rem var(--fontM)}
+.rs-bar{height:.55rem;background:var(--track);border-radius:2px;overflow:hidden}
+.rs-bar i{display:block;height:100%;background:var(--acc)}
+.rs-scroll{overflow-x:auto;max-width:100%;padding-bottom:.5rem}
+.rs-root table{width:100%;border-collapse:collapse;margin-top:.75rem;font:400 .88rem var(--fontM);white-space:nowrap;text-align:right}
+.rs-root th,.rs-root td{padding:.7rem .48rem;border-bottom:1px solid var(--line)}
+.rs-root th{font:bold .88rem var(--font)}
+.rs-root thead{background:var(--panel2)}
+.rs-root tr>:first-child{text-align:left}
+.rs-root tr[hidden]{display:none}
+.rs-root tr[id] td{background:var(--accbg);white-space:normal;font:500 .9rem/1.6 var(--font)}
+.rs-root #rs-history .lnk{font-weight:bold;color:var(--acc);text-decoration:underline}
+.rs-plot{display:flex;position:relative;margin-top:1rem;width:max-content;min-width:100%;justify-content:space-evenly;gap:.4rem}
+.rs-day{min-width:5.1rem;flex:1;text-align:center;font:700 .8rem/1.6rem var(--fontM)}
+.rs-day>div{height:8rem;display:flex;justify-content:center;align-items:flex-end;border-bottom:1px solid var(--line2)}
+.rs-day i{position:relative;width:48%;max-width:4rem;border-radius:4px 4px 0 0}
+.rs-day b{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);white-space:nowrap;font-style:normal;z-index:1;background:var(--panel);line-height:1.4}
+.rs-limit{position:absolute;width:100%;border-top:2px dashed var(--ink);pointer-events:none}
+@container(max-width:68rem){.rs-four{grid-template-columns:repeat(2,minmax(0,1fr))}.rs-two .rs-card{overflow:auto}}
+@container(max-width:48rem){.rs-two,.rs-three{grid-template-columns:1fr}.rs-intro{padding:1.1rem}.rs-intro>svg{display:none}.rs-root .btn{min-height:2.9rem}.rs-card{padding:.9rem}.rs-controls label{flex-basis:42%}.rs-root input,.rs-root select{font-size:1rem}.rs-root table{font-size:.8rem}.rs-root td,.rs-root th{padding:.6rem .3rem}.rs-row .btn{flex:auto}}
+@container(max-width:25rem){.rs-four strong{font-size:1.1rem}.rs-root h3{font-size:.72rem}.rs-four{gap:.6rem}.rs-four .rs-card{padding:.6rem}.rs-two table{font-size:.73rem}}
 </style>
 
 </head>
@@ -12330,14 +12396,55 @@ var ENG = (function () {
     if (/^\d{5}([.,]\d+)?$/.test(s)) { var dt = new Date(Date.UTC(1899, 11, 30) + Math.round(parseNum(s) * 864e5)); return { key: dt.toISOString().slice(0, 19).replace('T', ' '), label: s }; }
     return { key: '0001 ' + s, label: s };
   }
+  // Raspagem usa a mesma projeção do conector. A classificação vem antes de
+  // qualquer contagem, inclusive do modo "último turno integral".
+  function readRasp(cells, map, line, batch) {
+    function field(k) { return clean(cells[map[k]]); }
+    if (!/^\s*rasp/i.test(cells[map['PARÂMETROS']]) && !/^\s*rasp/i.test(cells[map['ITEM DE CONTROLE']])) return false;
+    const p = field('PARÂMETROS');
+    if (!/^rasp1\b/i.test(p) && fold(field('ITEM DE CONTROLE')) !== 'raspagem de dorsos') return false;
+    function invalid(reason) { batch.errors.push({line,reason}); return true; }
+    const data = parseDate(field('DATA')), turno = parseTurno(field('TURNO'));
+    const linha = /^(?:linha\s*|l)?0?([123])$/i.exec(field('LINHA DE PRODUÇÃO'));
+    const parts = p.split('|').map(clean);
+    const [id,momento,start,end] = parts.map(x => x.toUpperCase());
+    const col = colKey(field('COLAGEM'));
+    if (!data || utcToIso(isoToUTC(data)) !== data || !turno || !linha) return invalid('Confira data, turno e linha');
+    if (!/^\d{4}-/.test(col.key)) return invalid('Confira a data da colagem');
+    if (id !== 'RASP1' || !['ANTES','DEPOIS'].includes(momento)) return invalid('Confira o formato e o momento da coleta');
+    const row = {data,turno,linha:+linha[1],momento,line,col:col.key};
+    if (parts.length === 3 && ['NP','PM','FE'].includes(start)) {
+      row.status = start;
+    } else {
+      const time = /^(?:[01]\d|2[0-3]):[0-5]\d$/;
+      if (parts.length < 9 || parts.length > 11 || !time.test(start) || !time.test(end)) return invalid('Confira os campos e horários');
+      if (lerContagem(field('AMOSTRAGEM')) !== 5) return invalid('Confira a amostra de cinco dorsos');
+      // Gramas inteiras para somas e para a comparação exata com 10%.
+      const grams = s => /^\d{1,6}(?:[.,]\d{1,3})?$/.test(s) ? Math.round(1000 * Number(s.replace(',','.'))) : NaN;
+      const [dorsos,...pesos] = parts.slice(4,9).map(grams);
+      const residual = pesos.reduce((a,b) => a+b,0);
+      if (!(dorsos > 0 && residual <= dorsos)) return invalid('Confira pesos em kg e campos vazios');
+      const pct = 100 * residual / dorsos;
+      const diff = (parts[9] && grams(parts[9]) !== residual) ||
+        (parts[10] && (!/^\d{1,3}([.,]\d+)?%?$/.test(parts[10]) || Math.abs(Number(parts[10].replace('%','').replace(',','.'))-pct) > .00100001));
+      Object.assign(row,{start,end,dorsos,pesos,residual,pct,above:10*residual>dorsos,diff:!!diff,reported:parts.slice(9)});
+    }
+    const key = [data,turno,row.linha,momento].join('|'), old = batch.rows.get(key);
+    if (!old || row.col >= old.col) batch.rows.set(key,row);
+    if (old) batch.replaced++;
+    return true;
+  }
+
   function fromTable(cab, rows, src) {
     var res = { blocks: [], errors: [], ignored: 0, skipped: [], lines: 0, source: src || '', missing: [], health: { ncGtAm: [], dups: 0, dupEx: [] } };
+    res.rasp = {rows:new Map(),errors:[],replaced:0};
     var map = headerMap(cab || []), bmap = {}, ord = 0, seen = {}, grp = {};
     ['DATA', 'TURNO', 'PARÂMETROS', 'AMOSTRAGEM', 'NÃO CONFORMIDADE', 'SETOR', 'ITEM DE CONTROLE'].forEach(function (k) { if (map[k] == null) res.missing.push(k); });
     if (map.DATA == null || map.TURNO == null || map['PARÂMETROS'] == null) return res;
     var iD = map.DATA, iP = map['PARÂMETROS'], iC = map.COLAGEM;
     for (var r = 0; r < rows.length; r++) {
       var cells = rows[r] || [];
+      if (readRasp(cells, map, r+2, res.rasp)) continue;
       var dv = cells[iD], pv = cells[iP];
       if (!dv && !pv) continue;
       if (/^data$/i.test(clean(dv))) continue;
@@ -13878,6 +13985,7 @@ if (typeof module !== 'undefined') module.exports = RECO;
     hourglass: '<path d="M6 3h12M6 21h12M7 3c0 5 10 6 10 9s-10 4-10 9M17 3c0 5-10 6-10 9s10 4 10 9"/>',
     constel: '<circle cx="5" cy="6" r="2"/><circle cx="18" cy="5" r="2"/><circle cx="12" cy="13" r="2.4"/><circle cx="6" cy="19" r="2"/><circle cx="19" cy="18" r="2"/><path d="M6.7 7.2l3.8 4.2M16.4 6.4l-3 4.6M10.4 14.8l-2.8 2.8M14.2 14.3l3.2 2.5"/>',
     race: '<path d="M4 5h10M4 10h15M4 15h7M4 20h12"/><path d="M17 3l3 2-3 2" />',
+    balanca: '<rect x="3" y="4" width="18" height="17" rx="3"/><path d="M6 10a7 7 0 0 1 12 0l-3 4H9zM12 14l2-5"/>',
     waterfall: '<path d="M3 21h18"/><rect x="4" y="5" width="3" height="16" rx=".8"/><rect x="9" y="5" width="3" height="5" rx=".8"/><rect x="14" y="10" width="3" height="4" rx=".8"/><rect x="19" y="8" width="2" height="13" rx=".6"/>',
     agenda: '<path d="M8 6h12M8 12h12M8 18h12"/><path d="M3.5 6l1 1 2-2M3.5 12l1 1 2-2M3.5 18l1 1 2-2"/>',
     timer: '<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/>',
@@ -13888,6 +13996,7 @@ if (typeof module !== 'undefined') module.exports = RECO;
   var VIEWS = [
     { id: 'panorama', name: 'Panorama do dia', short: 'Panorama', icon: 'panorama', key: '1' },
     { id: 'resumo', name: 'Desvios principais', short: 'Desvios', icon: 'resumo', key: '2' },
+    { id: 'raspagem', name: 'Raspagem', short: 'Raspagem', icon: 'balanca', key: '', nw: 1 },
     { id: 'linha', name: 'Semana dia a dia', short: 'Semana dia a dia', icon: 'week', key: '3' },
     { id: 'raiox', name: 'Raio-X da anomalia', short: 'Raio-X', icon: 'raiox', key: '4' },
     { id: 'turno', name: 'Turno × Turno', short: 'Turnos', icon: 'turno', key: '5' },
@@ -15089,6 +15198,7 @@ if (typeof module !== 'undefined') module.exports = RECO;
     'pr-quad': { t: 'Mapa de prioridades', x: 'Cada bolinha é um item. <b>Para a direita</b>: passa de 10% em mais dias. <b>Para cima</b>: tendência de alta (piorando). Bolinha maior = mais peças com desvio. O canto de cima à direita (vermelho) é o que está crônico e piorando: comece por ali.', k: ['mapa de prioridades', 'quadrante'] },
     'pr-setor': { t: 'Onde se concentra', x: 'Soma das peças com desvio dos itens prioritários por setor, no período. Mostra qual área concentra o problema.', k: ['setor', 'setores'] },
     'v-lab': { t: 'Laboratório de causas', x: 'Procura, nos dados, outros itens e processos que andam junto com o item escolhido: o que costuma piorar ao mesmo tempo, o que vem antes na linha e o que vem depois.', k: ['laboratorio', 'laboratório', 'causas'] },
+    'v-raspagem': { t: 'Raspagem de dorsos', x: 'Peso da carne residual dividido pelo peso dos dorsos, em porcentagem. O total usa a soma dos pesos. Uma coleta sai do padrão quando ultrapassa 10%. Registros NP, PM e FE não entram na média.' },
     'v-rdox': { t: 'RDO × Radar', x: 'Cruza em tempo real os desvios avaliados no Radar com os fechamentos reais do RDO (em modo somente leitura, sem misturar as bases). Separa <b>achados fortes</b> (consistentes após correção de múltiplas comparações e Leave-One-Out) de <b>pistas observadas</b>.', k: ['rdo', 'correlacao', 'correlação', 'simulador'] },
     'rx-rank': { t: 'Desvios ligados ao RDO', x: 'Correlação de Spearman (r) entre o % de desvio do Radar e o indicador final do RDO nos mesmos turnos (ou do T1 no Radar para o T2 no RDO). <b>Achado forte</b> exige q &lt; 0,05 (Benjamini-Hochberg) e estabilidade ao remover qualquer dia isolado (LOO).', k: ['spearman', 'achado', 'pista'] },
     'rx-scat': { t: 'Dispersão Radar × RDO', x: 'Cada ponto é um turno (azul = T1, laranja = T2). A reta mostra a tendência linear; a vertical marca a tolerância da medição selecionada ou 10% no resumo. A horizontal aparece quando a meta do RDO é comum a todos os pares.', k: ['dispersao', 'dispersão'] },
@@ -18645,7 +18755,7 @@ if (typeof module !== 'undefined') module.exports = RECO;
   function renderTop() {
     var v = VIEWS.filter(function (x) { return x.id === S.view; })[0], iso = DS.dates[S.d], ts = TS();
     var pd = DS.prevDay(S.d, ts, S.cmp !== 'prev');
-    var sub = { panorama: 'Visão do turno: quantos itens passaram de 10%, o que piorou e o que melhorou', resumo: 'Os cartões do resumo diário, no mesmo critério do seu assistente', raiox: 'Uma anomalia por dentro: dia, semana, mês, turnos, produto e linha', turno: 'Primeiro × segundo turno, item a item', semana: 'Compare quaisquer duas semanas', mes: 'Compare quaisquer dois meses e veja a evolução desde o início', calendario: 'Todos os dias desde o início, em cores', linha: 'Cada dia da semana lado a lado: o que entrou, o que saiu e o que persiste', lab: 'Correlação profunda entre processos: o que vem antes, o que anda junto, o que fazer', sentinela: 'Controle estatístico que pega movimentos pequenos antes de virarem desvio', prior: 'Onde agir primeiro: frequência acima de 10%, sequência, volume e tendência, com o porquê de cada item', proj: 'Chance de cada item passar de 10% no próximo turno, testada no passado, e a máquina do tempo', viradas: 'As datas em que o nível de cada item mudou de verdade: antes, depois e a força da evidência', persist: 'Quanto tempo um desvio dura, quem está acima há mais tempo e se a resposta está ficando mais rápida', familias: 'Itens que sobem e descem juntos: cada família costuma ter a mesma causa', corrida: 'O histórico em movimento: quem liderou os desvios em cada período', rdox: 'Turnos até a data selecionada · o turno escolhido define o alerta. No modo T1 → T2 a origem é sempre o T1.' }[S.view];
+    var sub = { raspagem: 'Dorsos · Cortes · Histórico de coletas por linha e turno', panorama: 'Visão do turno: quantos itens passaram de 10%, o que piorou e o que melhorou', resumo: 'Os cartões do resumo diário, no mesmo critério do seu assistente', raiox: 'Uma anomalia por dentro: dia, semana, mês, turnos, produto e linha', turno: 'Primeiro × segundo turno, item a item', semana: 'Compare quaisquer duas semanas', mes: 'Compare quaisquer dois meses e veja a evolução desde o início', calendario: 'Todos os dias desde o início, em cores', linha: 'Cada dia da semana lado a lado: o que entrou, o que saiu e o que persiste', lab: 'Correlação profunda entre processos: o que vem antes, o que anda junto, o que fazer', sentinela: 'Controle estatístico que pega movimentos pequenos antes de virarem desvio', prior: 'Onde agir primeiro: frequência acima de 10%, sequência, volume e tendência, com o porquê de cada item', proj: 'Chance de cada item passar de 10% no próximo turno, testada no passado, e a máquina do tempo', viradas: 'As datas em que o nível de cada item mudou de verdade: antes, depois e a força da evidência', persist: 'Quanto tempo um desvio dura, quem está acima há mais tempo e se a resposta está ficando mais rápida', familias: 'Itens que sobem e descem juntos: cada família costuma ter a mesma causa', corrida: 'O histórico em movimento: quem liderou os desvios em cada período', rdox: 'Turnos até a data selecionada · o turno escolhido define o alerta. No modo T1 → T2 a origem é sempre o T1.' }[S.view];
     $('#ttl').innerHTML = '<h1>' + v.name + ' ' + infoBtn('v-' + S.view) + '</h1><p class="ttl-sub">' + sub + (pd >= 0 && ['panorama', 'resumo', 'raiox', 'linha'].indexOf(S.view) >= 0 ? ' · comparando com ' + E.dlabelLong(DS.dates[pd]) : '') + (['panorama', 'resumo', 'raiox', 'linha'].indexOf(S.view) >= 0 ? warnChip(S.d, ts) : '') + '</p><div class="crumbs" id="crumbs"></div>';
     $('#dlbl').innerHTML = LAY.narrow ? '<span>' + esc(v.short || v.name) + '</span><b class="num">' + E.dlabel(DS.dates[S.d]) + '<small>/' + iso.slice(5, 7) + '</small></b>' : '<span>' + E.DOWF[E.dow(iso)] + '</span><b class="num">' + E.dmy(iso) + '</b>';
     $('#dprev').disabled = S.d <= 0; $('#dnext').disabled = S.d >= DS.nD - 1;
@@ -18659,13 +18769,165 @@ if (typeof module !== 'undefined') module.exports = RECO;
     renderLive();
   }
   /* ======================= RENDER ======================= */
-  var renderers = { prior: vPrior, panorama: vPanorama, resumo: vResumo, linha: vLinha, raiox: vRaiox, turno: vTurno, semana: vSemana, mes: vMes, calendario: vCal, lab: vLab, sentinela: vSent, proj: vProj, viradas: vViradas, persist: vPersist, familias: vFamilias, corrida: vCorrida, rdox: vRdox };
+  // O período de raspagem independe do último turno carregado de anomalias.
+  const Rasp = (() => {
+    const regions = ['Lateral','Jogador','Quilha + cartilagem','Medalhão'];
+    const count = (n,unit,plural=unit+'s') => n+' '+(n===1 ? unit : plural);
+    const events = { NP:'Sem produção', PM:'Manutenção', FE:'Falta de energia' };
+    const label = {ANTES:'Antes', DEPOIS:'Depois'};
+    const state = {from:'',to:'',turno:'',linha:'',momento:'',kind:'',page:0};
+    const fmt = (n,d=3) => n == null ? '—' : n.toFixed(d).replace('.',',');
+    const kg = g => fmt(g/1000);
+    const pct = n => n == null ? '—' : fmt(n)+'%';
+    const ratio = list => {
+      let total=0,res=0;
+      for (const r of list) if (!r.status) { total+=r.dorsos; res+=r.residual; }
+      return total ? 100*res/total : null;
+    };
+    const sum = (list,key) => list.reduce((n,r)=>n+r[key],0);
+    const status = r => events[r.status] || (r.above ? 'Acima de 10%' : 'Dentro do limite');
+    const metric = (title,value,desc,cls='') => '<div class="rs-card '+cls+'"><h3>'+title+'</h3><strong>'+value+'</strong><small>'+desc+'</small></div>';
+    const action = (id,name,cls='') => '<button type="button" class="btn '+cls+'" id="rs-'+id+'">'+name+'</button>';
+    const select = (key,title,choices) => '<label>'+title+'<select data-rs="'+key+'">'+choices.map(([v,t])=>'<option value="'+v+'"'+(v===state[key]?' selected':'')+'>'+t+'</option>').join('')+'</select></label>';
+    const dateField = (key,name) => '<label>'+name+'<input type="date" data-rs="'+key+'" value="'+esc(state[key])+'"></label>';
+    function guide() {
+      const sheet = parent.document.getElementById('lei-lancamento-ia').textContent;
+      return 'Lance a ficha de raspagem anexada no Radar de Desvios de Rondon. Siga as instruções abaixo e confirme o que foi gravado.\n\n'+sheet.slice(sheet.indexOf('## 18A.'),sheet.indexOf('## 19.'));
+    }
+    function welcome() {
+      return '<section class="rs-card rs-intro"><svg viewBox="0 0 172 148" aria-hidden="true" fill="none" stroke="#1A1813" stroke-linejoin="round" stroke-width="4">'+
+        '<circle cx="88" cy="77" r="66" fill="#F2B431"/><g transform="rotate(-9 75 75)"><rect x="39" y="17" width="92" height="119" rx="9" fill="#1A1813"/><rect x="34" y="12" width="92" height="119" rx="9" fill="#2443C4"/><rect x="43" y="22" width="74" height="99" rx="3" fill="#FFFAF0"/><rect x="62" y="6" width="36" height="23" rx="6" fill="#F2B431"/><path d="M53 46h54M53 57h29M53 77h54M53 92h54M53 107h54M67 69v43M87 69v43" stroke-width="3"/></g>'+
+        '<circle cx="126" cy="103" r="30" fill="#E2492B"/><path d="M110 116l31-29" stroke="#FFFAF0" stroke-width="5"/><g fill="#FFFAF0" stroke="none"><circle cx="115" cy="92" r="5"/><circle cx="137" cy="113" r="5"/></g></svg>'+
+        '<div><h3>Cortes · Desossa manual em nórea</h3><h2>Aguardando a primeira ficha</h2><p>Copie as instruções e envie ao agente junto com a foto da ficha. Assim que ele gravar as coletas na Base do Radar, o histórico aparecerá aqui.</p><div class="rs-row">'+action('copy',I('copy')+' Copiar instruções para a IA','pri')+action('reload',I('bolt')+' Atualizar')+'</div></div></section>'+
+        '<div class="rs-grid rs-three">'+metric('Amostragem','5 dorsos','Pese os cinco dorsos juntos em cada coleta.')+metric('Rotina por turno','6 coletas','Linhas 1, 2 e 3, antes e depois da refeição.')+metric('Limite superior','10%','Acima do limite, retreine a equipe da linha sobre o procedimento de corte.','rs-gold')+'</div>'+
+        '<section class="rs-card"><h2>Como a raspagem é calculada</h2><p>Some os pesos de lateral, jogador, quilha com cartilagem e medalhão. Divida o total de carne residual pelo peso dos cinco dorsos e multiplique por 100.</p><small>O histórico mostrará os resultados por data, turno e linha, a evolução diária e a participação de cada região no peso residual.</small></section>';
+    }
+    function breakdown(list,res) {
+      const lines = state.linha ? [+state.linha] : [1,2,3];
+      return '<div class="rs-grid rs-two"><section class="rs-card"><h2>Raspagem por linha</h2><small>Percentuais ponderados pelo peso dos dorsos</small><table><thead><tr><th>Linha</th><th>Antes</th><th>Depois</th><th>Total</th></tr></thead><tbody>'+
+        lines.map(n=>{
+          const group=list.filter(r=>r.linha===n);
+          return '<tr><th>L'+n+'</th>'+['ANTES','DEPOIS',''].map(m=>{
+            const avg=ratio(group.filter(r=>!m||r.momento===m));
+            return '<td class="'+(avg>10?'rs-high':'')+'">'+pct(avg)+'</td>';
+          }).join('')+'</tr>';
+        }).join('')+'</tbody></table></section><section class="rs-card"><h2>Carne residual por região</h2><small>Participação no peso residual do período</small>'+
+        regions.map((name,i)=>{
+          const weight=list.reduce((v,r)=>v+r.pesos[i],0),share=res?100*weight/res:0;
+          return '<div class="rs-share"><b>'+name+'</b><span>'+kg(weight)+' kg · '+(res?fmt(share,1)+'%':'—')+'</span></div><div class="rs-bar"><i style="width:'+share+'%"></i></div>';
+        }).join('')+'</section></div>';
+    }
+    function trend(list) {
+      const dates=new Map();
+      for(const r of list) { if (!dates.has(r.data)) dates.set(r.data,[]); dates.get(r.data).push(r); }
+      const days=Array.from(dates).slice(0,14).reverse().map(([day,group])=>[day,ratio(group)]);
+      const max=Math.max(13,...days.map(x=>x[1]*1.25));
+      return '<section class="rs-card"><h2>Evolução diária</h2><small>Até 14 dias com medição · linha tracejada em 10% · ! indica média acima do limite</small><div class="rs-scroll"><div class="rs-plot">'+
+        days.map(([day,v])=>'<div class="rs-day" title="'+E.dmy(day)+'"><div><i style="height:'+v/max*100+'%;background:var('+(v>10?'--bad':'--acc')+')"><b>'+(v>10?'! ':'')+fmt(v,2)+'%</b></i></div>'+E.dmy(day).slice(0,5)+'</div>').join('')+
+        '<div class="rs-limit" style="bottom:calc(1.6rem + '+(10/max*8)+'rem)"></div></div></div></section>';
+    }
+    function download(list) {
+      const header=['Data','Turno','Linha','Refeição','Início','Término','Dorsos (kg)',...regions.map(x=>x+' (kg)'),'Residual (kg)','Raspagem (%)','Situação','Conferir ficha','Linha na Base'];
+      const data=list.map(r=>[E.dmy(r.data),r.turno,r.linha,label[r.momento],r.start,r.end,...(r.status?Array(7).fill(''):[kg(r.dorsos),...r.pesos.map(kg),kg(r.residual),fmt(r.pct)]),status(r),r.diff?'Sim':'',r.line]);
+      const url=URL.createObjectURL(new Blob(['\ufeff'+[header,...data].map(row=>row.join(';')).join('\r\n')],{type:'text/csv;charset=utf-8'}));
+      const a=document.createElement('a'); a.href=url; a.download='raspagem-rondon.csv'; a.click(); setTimeout(()=>URL.revokeObjectURL(url),3000);
+    }
+    function history(box,rows) {
+      const list=rows.filter(r=> !state.kind || (state.kind==='high'?r.above:state.kind==='event'?r.status:r.diff));
+      const last=Math.max(0,Math.ceil(list.length/24)-1);
+      state.page=Math.min(state.page,last);
+      box.innerHTML='<div class="rs-row"><h2>Histórico <small>· '+count(list.length,'registro')+'</small></h2>'+select('kind','Mostrar',[['','Todos os registros'],['high','Acima de 10%'],['diff','Conferir ficha'],['event','Ocorrências']])+ (list.length?action('csv','Baixar CSV'):'')+'</div>'+
+        (list.length?'<div class="rs-scroll"><table><thead><tr>'+['Data','Turno','Linha','Refeição','Horário','Dorsos (kg)','Residual (kg)','Raspagem','Situação','Detalhes'].map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+
+        list.slice(state.page*24,state.page*24+24).map(r=>{
+          const more='rs-detail-'+r.line;
+          return '<tr><th>'+E.dmy(r.data)+'</th><td>T'+r.turno+'</td><td>L'+r.linha+'</td><td>'+label[r.momento]+'</td>'+
+            (r.status?'<td colspan="4">—</td>':'<td>'+r.start+' – '+r.end+'</td><td>'+kg(r.dorsos)+'</td><td>'+kg(r.residual)+'</td><td><b>'+pct(r.pct)+'</b></td>')+
+            '<td class="'+(r.above?'rs-high':'')+'">'+status(r)+(r.diff?' · Conferir ficha':'')+'</td><td><button class="lnk" aria-expanded="false" aria-controls="'+more+'">Ver</button></td></tr>'+
+            '<tr id="'+more+'" hidden><td colspan="10">'+(r.status?r.status:regions.map((x,i)=>x+' <b>'+kg(r.pesos[i])+' kg</b>').join(' · '))+
+            (r.diff?'<br>Confira a ficha original. Total anotado em kg e percentual informado — '+esc(r.reported.join(' / ')):'')+'<br>Base · linha '+r.line+' · lançado em '+E.dmy(r.col.slice(0,10))+' às '+r.col.slice(11)+'</td></tr>';
+        }).join('')+'</tbody></table></div>':'<p>Nenhum registro nessa categoria.</p>')+
+        (last?'<div class="rs-row">'+action('prev','Anterior')+'<span>Página '+(state.page+1)+' de '+(last+1)+'</span>'+action('next','Próxima')+'</div>':'');
+      $('select',box).onchange=e=>{state.kind=e.target.value;state.page=0;history(box,rows);};
+      if(list.length) $('#rs-csv').onclick=()=>download(list);
+      $$('button[aria-controls]',box).forEach(btn=>btn.onclick=()=>{
+        const tr=document.getElementById(btn.getAttribute('aria-controls'));
+        tr.hidden=!tr.hidden; btn.setAttribute('aria-expanded',String(!tr.hidden)); btn.textContent=tr.hidden?'Ver':'Fechar';
+      });
+      if(last) for(const [id,step] of [['prev',-1],['next',1]]) {
+        const btn=$('#rs-'+id); btn.disabled=step<0?!state.page:state.page===last;
+        btn.onclick=()=>{state.page+=step; history(box,rows); box.scrollIntoView({block:'start'});};
+      }
+    }
+    function renderRasp() {
+      const batch=OV.info.file.rasp;
+      const all=Array.from(batch.rows.values()).sort((a,b)=>b.data.localeCompare(a.data)||b.turno-a.turno||a.momento.localeCompare(b.momento)||a.linha-b.linha);
+      const rows=all.filter(r=>(!state.from||r.data>=state.from)&&(!state.to||r.data<=state.to)&&
+        (!state.turno||r.turno===+state.turno)&&(!state.linha||r.linha===+state.linha)&&(!state.momento||r.momento===state.momento));
+      const list=rows.filter(r=>!r.status), res=sum(list,'residual'), above=list.filter(r=>r.above).length;
+      const warnings=list.filter(r=>r.diff).length;
+      let html='';
+      if(batch.errors.length) html+='<details class="rs-card rs-high"><summary>Confira a Base · '+count(batch.errors.length,'registro inválido excluído','registros inválidos excluídos')+'</summary>'+batch.errors.map(x=>'<p>Linha '+x.line+' · '+x.reason+'</p>').join('')+'</details>';
+      if(!all.length) html+=batch.errors.length?welcome().replace('Aguardando a primeira ficha','Nenhuma coleta válida'):welcome();
+      else {
+        html+='<section class="rs-card rs-row rs-controls">'+dateField('from','De')+dateField('to','Até')+
+          select('turno','Turno',[['','Ambos'],['1','T1'],['2','T2']])+select('linha','Linha',[['','Todas'],['1','L1'],['2','L2'],['3','L3']])+
+          select('momento','Refeição',[['','Antes e depois'],...Object.entries(label)])+action('clear','Limpar')+action('copy',I('copy')+' Instruções para a IA','pri')+action('reload',I('bolt')+' Atualizar')+'</section>';
+        if(!rows.length) html+='<p class="rs-card">'+(state.from && state.to && state.from>state.to?'A data inicial é posterior à final.':'Nenhuma coleta para esses filtros.')+'</p>';
+        else {
+          const cards=new Map();
+          for (const row of rows) {
+            const key=E.dmy(row.data)+' · T'+row.turno;
+            if (!cards.has(key)) cards.set(key,new Set());
+            cards.get(key).add(row.linha+row.momento);
+          }
+          const slots=(state.linha?[state.linha]:[1,2,3]).flatMap(n=>(state.momento?[state.momento]:Object.keys(label)).map(m=>[n,m]));
+          const pending=[];
+          for(const [key,seen] of cards){
+            const missing=slots.filter(([n,m])=>!seen.has(n+m));
+            if(missing.length) pending.push('<p>'+key+' — '+missing.map(([n,m])=>'L'+n+' '+label[m].toLowerCase()).join(', ')+'</p>');
+          }
+          html+='<div class="rs-grid rs-four">'+metric('Raspagem ponderada',pct(ratio(list)),'Limite superior de 10%','rs-gold')+
+            metric('Acima do limite',above+' de '+list.length,'Coletas com mais de 10%',above?'rs-high':'')+
+            metric('Carne residual',list.length?kg(res)+' kg':'—',list.length?kg(sum(list,'dorsos'))+' kg de dorsos':'Sem pesagem')+
+            metric('Coletas medidas',String(list.length),list.length*5+' dorsos · '+count(rows.length-list.length,'ocorrência'))+'</div>';
+          html+='<div class="rs-card rs-notice"><b>'+E.dmy(rows[rows.length-1].data)+' a '+E.dmy(rows[0].data)+'</b> · '+count(cards.size,'turno')+' com registros';
+          if(pending.length) html+='<details><summary>'+count(pending.length,'turno')+' com coletas faltantes nos filtros atuais</summary>'+pending.join('')+'</details>';
+          if(warnings) html+='<p><b>Conferir ficha</b> · '+count(warnings,'coleta')+' com total ou percentual divergente. O cálculo usa os pesos das regiões.</p>';
+          if(above) html+='<p><b>Ação corretiva</b> · Retreinar os colaboradores da linha sobre o procedimento correto de corte.</p>';
+          html+='</div>';
+          if(list.length) html+=breakdown(list,res)+trend(list);
+          html+='<section class="rs-card" id="rs-history"></section><small>NP · Sem produção &nbsp; PM · Manutenção &nbsp; FE · Falta de energia. Ocorrências ficam fora das médias. Para cada data, turno, linha e momento, vale a última coleta válida.'+(batch.replaced?' Registros anteriores substituídos na base completa — '+batch.replaced+'.':'')+'</small>';
+        }
+      }
+      const scroll=$('.rs-root',main)?.scrollTop||0;
+      mount('<div class="rs-root" tabindex="0" aria-label="Histórico de raspagem">'+html+'</div>','grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr)');
+      $('#pchips').innerHTML='';
+      $('#rs-copy').onclick=e=>copyText(guide(),e.currentTarget,'Envie ao agente junto com a ficha de raspagem.');
+      $('#rs-reload').onclick=async e=>{
+        if(Source.busy) {toast('Atualização em andamento','Aguarde a leitura da planilha.','bolt');return;}
+        const btn=e.currentTarget; btn.disabled=true; btn.textContent='Atualizando…';
+        await refresh(false);
+        btn.disabled=false;btn.innerHTML=I('bolt')+' Atualizar';
+        if (S.view==='raspagem') toast(Source.err?'Não foi possível atualizar':'Leitura concluída',Source.err?'Confira a conexão com a planilha.':'O histórico está atualizado.',Source.err?'alert':'check');
+      };
+      if(all.length) {
+        $$('.rs-controls [data-rs]').forEach(el=>el.onchange=()=>{state[el.dataset.rs]=el.value;state.page=0;state.kind='';render(false);});
+        $('#rs-clear').onclick=()=>{Object.keys(state).forEach(k=>state[k]=k==='page'?0:'');render(false);};
+        if(rows.length) history($('#rs-history'),rows);
+      }
+      $('.rs-root').scrollTop=scroll;
+    }
+    return renderRasp;
+  })();
+
+  var renderers = { raspagem: Rasp, prior: vPrior, panorama: vPanorama, resumo: vResumo, linha: vLinha, raiox: vRaiox, turno: vTurno, semana: vSemana, mes: vMes, calendario: vCal, lab: vLab, sentinela: vSent, proj: vProj, viradas: vViradas, persist: vPersist, familias: vFamilias, corrida: vCorrida, rdox: vRdox };
   function render(anim) {
     ANIM = anim !== false;
     hideTip(); infoHide(true);
     detectLayout();
     if (S.d == null || S.d >= DS.nD) { var L = latest(); S.d = L.d; S.turno = L.turno; }
     if (!renderers[S.view]) S.view = 'panorama';
+    $('#app').classList.toggle('rs-mode',S.view==='raspagem');
     renderTop(); renderFbar(); renderTree();
     (renderers[S.view] || vPanorama)();
     flush(main);
@@ -18975,6 +19237,12 @@ if (typeof module !== 'undefined') module.exports = RECO;
     var ff = OV.info && OV.info.file;
     var issues=ff ? ff.errors.length+ff.skipped.length+(ff.health ? ff.health.ncGtAm.length : 0) : 0;
     var lastTxt = L ? 'T' + L.turno + ' ' + E.dlabelLong(DS.dates[L.d]) : '—';
+    if (S.view === 'raspagem' && ff && ff.rasp) {
+      let recent = '';
+      ff.rasp.rows.forEach(row=>{if(row.data>recent) recent=row.data;});
+      lastTxt = recent ? E.dmy(recent) : '—';
+      issues = ff.rasp.errors.length;
+    }
     el.className = 'live ' + (Source.busy ? '' : st === 'ok' ? 'ok' : st === 'cache' ? 'base' : st === 'erro' ? 'err' : '');
     if (Source.busy && DS) el.innerHTML = dot('none') + '<span class="lt2"><b>Atualizando…</b> · até ' + lastTxt + '</span>';
     else if (st === 'ok') el.innerHTML = dot('none') + '<span class="lt2"><b>Planilha' + (Source.mode === 'simples' ? ' (simples)' : '') + '</b> · ' + dmyhm(OV.at || Source.lastAt) + ' · até ' + lastTxt + '</span>';
@@ -19172,6 +19440,7 @@ if (typeof module !== 'undefined') module.exports = RECO;
       if (!DS || !DS.nD || $('#gate')) return;
       if (S.ov && S.ov.t === 'present') return;
       if (e.key === 'Backspace' && NAV.length) { e.preventDefault(); uiBack(); return; }
+      if (S.view === 'raspagem' && ['ArrowLeft','ArrowRight','i','I','p','P'].includes(e.key)) return;
       if (e.key === 'ArrowLeft') $('#dprev').click();
       else if (e.key === 'ArrowRight') $('#dnext').click();
       else if (/^[0-9]$/.test(e.key)) { var vv = VIEWS.filter(function (x) { return x.key === e.key; })[0]; if (vv) navGo({ view: vv.id, ov: null, focus: null }); }
@@ -19425,7 +19694,7 @@ if (typeof module !== 'undefined') module.exports = RECO;
 # LEI DE LANÇAMENTO · Sistema Rondon (RDO + Radar de Desvios)
 
 > **Documento exclusivo da IA que lança dados no sistema.** Não aparece no painel e não é para o usuário ler.
-> **Versão 8 · 12/12/2026.** Vale para todo lançamento, sempre, do começo ao fim.
+> **Versão 9 · 29/12/2026.** Vale para todo lançamento, sempre, do começo ao fim.
 
 ---
 
@@ -20166,9 +20435,22 @@ Vocabulário obrigatório:
 - Na evisceradora, fale sempre em **ineficiência**, nunca em eficiência.
 - O Radar não fala de rendimento, peso médio nem indicadores industriais: isso é do RDO.
 
+## 18A. Raspagem de dorsos · Cortes
+
+Ao receber uma ficha de raspagem, use este procedimento específico no Radar. Ele substitui as regras de contagem de anomalias das seções 19 a 21 apenas para esta ficha. A fonte é a planilha Google Sheets "Radar de Desvios · Base de Dados", ID `15PHS_upLTLAnbLcOb8i0mDYA-6FJXpqb1CwjDhQeu2M`, aba **Base**, A:T. O conector atual transmite esses campos ao painel. Não coloque nomes, assinaturas, fotos ou observações pessoais na base. Não grave dados no GitHub.
+
+1. Confira a data de produção da ficha e a marcação de turno 1 ou 2. Cada linha de cortes (1, 2, 3) tem uma coleta ANTES e outra DEPOIS da refeição, normalmente dois blocos nessa ordem. Cada coleta avalia cinco dorsos. Confira os horários e a linha assinalada. Se houver ambiguidade, peça confirmação. Não invente medições ausentes.
+2. Use uma linha da Base por coleta. Preencha as 20 colunas nesta ordem, mantendo as vazias.
+   - A ano, B mês, C data dd/mm/aaaa, D turno 1 ou 2, E vazio, F DORSOS, G Linha 01, Linha 02 ou Linha 03, H vazio, I Raspagem de dorsos.
+   - J 5 para coleta medida, vazio para ocorrência. Deixe K a O vazias, inclusive NÃO CONFORMIDADE. Não converta pesos em contagem.
+   - P texto único com separador |, sem trocar a ordem. Para medição use `RASP1|MOMENTO|HH:MM|HH:MM|DORSOS|LATERAL|JOGADOR|QUILHA_CARTILAGEM|MEDALHAO`. Substitua MOMENTO por ANTES ou DEPOIS, informe início e término, depois os cinco pesos em kg com três casas decimais (vírgula). Se o total residual e o percentual da ficha estiverem legíveis, acrescente `|RESIDUAL|PERCENTUAL` em kg e em pontos percentuais, sem sinal %. Se só um estiver legível use campo vazio no outro. Para ocorrência use apenas `RASP1|MOMENTO|NP` (sem produção), PM (manutenção) ou FE (falta de energia) no lugar de NP, conforme anotado.
+   - Q CORTES, R vazio, S RASPAGEM, T data e hora reais do lançamento dd/mm/aaaa hh:mm:ss (São Paulo), iguais no bloco.
+3. Confira antes de gravar. Dorsos > 0, regiões ≥ 0, residual = soma das quatro regiões ≤ peso dos dorsos, raspagem = 100 × residual / dorsos. Acima de 10% está fora do padrão. Compare com a ficha, sinalize divergências e não ajuste os pesos para forçar a conta. Se um peso estiver ilegível ou a diferença não puder ser esclarecida, peça confirmação da coleta afetada. Nunca preencha lacunas com zero.
+4. Verifique as chaves existentes (data + turno + linha + momento). Não duplique uma coleta já lançada. Para correção confirmada, acrescente somente a coleta corrigida com COLAGEM mais recente. Não altere ou exclua linhas anteriores. Use append em Base!A:T, RAW com datas e P em texto, INSERT_ROWS. Confira o intervalo devolvido e releia as linhas. Informe contagem de coletas, ocorrências, faltantes e resultados acima do limite. Sem acesso, entregue as linhas A:T separadas por TAB para colagem e informe que não gravou.
+
 ## 19. Formato da aba Base (20 colunas, de A a T)
 
-A primeira linha é o cabeçalho, e a ordem das colunas é fixa. Cada linha é **uma avaliação** de um item, num dia e turno.
+Para raspagem, siga a seção 18A. Para os demais monitoramentos, a primeira linha é o cabeçalho, e a ordem das colunas é fixa. Cada linha é **uma avaliação** de um item, num dia e turno.
 
 | Col. | Cabeçalho | O que vai | Formato | Obrigatório |
 |---|---|---|---|---|

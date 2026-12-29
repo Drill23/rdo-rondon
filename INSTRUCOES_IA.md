@@ -1,7 +1,7 @@
 # LEI DE LANÇAMENTO · Sistema Rondon (RDO + Radar de Desvios)
 
 > **Documento exclusivo da IA que lança dados no sistema.** Não aparece no painel e não é para o usuário ler.
-> **Versão 8 · 12/12/2026.** Vale para todo lançamento, sempre, do começo ao fim.
+> **Versão 9 · 29/12/2026.** Vale para todo lançamento, sempre, do começo ao fim.
 
 ---
 
@@ -742,9 +742,22 @@ Vocabulário obrigatório:
 - Na evisceradora, fale sempre em **ineficiência**, nunca em eficiência.
 - O Radar não fala de rendimento, peso médio nem indicadores industriais: isso é do RDO.
 
+## 18A. Raspagem de dorsos · Cortes
+
+Ao receber uma ficha de raspagem, use este procedimento específico no Radar. Ele substitui as regras de contagem de anomalias das seções 19 a 21 apenas para esta ficha. A fonte é a planilha Google Sheets "Radar de Desvios · Base de Dados", ID `15PHS_upLTLAnbLcOb8i0mDYA-6FJXpqb1CwjDhQeu2M`, aba **Base**, A:T. O conector atual transmite esses campos ao painel. Não coloque nomes, assinaturas, fotos ou observações pessoais na base. Não grave dados no GitHub.
+
+1. Confira a data de produção da ficha e a marcação de turno 1 ou 2. Cada linha de cortes (1, 2, 3) tem uma coleta ANTES e outra DEPOIS da refeição, normalmente dois blocos nessa ordem. Cada coleta avalia cinco dorsos. Confira os horários e a linha assinalada. Se houver ambiguidade, peça confirmação. Não invente medições ausentes.
+2. Use uma linha da Base por coleta. Preencha as 20 colunas nesta ordem, mantendo as vazias.
+   - A ano, B mês, C data dd/mm/aaaa, D turno 1 ou 2, E vazio, F DORSOS, G Linha 01, Linha 02 ou Linha 03, H vazio, I Raspagem de dorsos.
+   - J 5 para coleta medida, vazio para ocorrência. Deixe K a O vazias, inclusive NÃO CONFORMIDADE. Não converta pesos em contagem.
+   - P texto único com separador |, sem trocar a ordem. Para medição use `RASP1|MOMENTO|HH:MM|HH:MM|DORSOS|LATERAL|JOGADOR|QUILHA_CARTILAGEM|MEDALHAO`. Substitua MOMENTO por ANTES ou DEPOIS, informe início e término, depois os cinco pesos em kg com três casas decimais (vírgula). Se o total residual e o percentual da ficha estiverem legíveis, acrescente `|RESIDUAL|PERCENTUAL` em kg e em pontos percentuais, sem sinal %. Se só um estiver legível use campo vazio no outro. Para ocorrência use apenas `RASP1|MOMENTO|NP` (sem produção), PM (manutenção) ou FE (falta de energia) no lugar de NP, conforme anotado.
+   - Q CORTES, R vazio, S RASPAGEM, T data e hora reais do lançamento dd/mm/aaaa hh:mm:ss (São Paulo), iguais no bloco.
+3. Confira antes de gravar. Dorsos > 0, regiões ≥ 0, residual = soma das quatro regiões ≤ peso dos dorsos, raspagem = 100 × residual / dorsos. Acima de 10% está fora do padrão. Compare com a ficha, sinalize divergências e não ajuste os pesos para forçar a conta. Se um peso estiver ilegível ou a diferença não puder ser esclarecida, peça confirmação da coleta afetada. Nunca preencha lacunas com zero.
+4. Verifique as chaves existentes (data + turno + linha + momento). Não duplique uma coleta já lançada. Para correção confirmada, acrescente somente a coleta corrigida com COLAGEM mais recente. Não altere ou exclua linhas anteriores. Use append em Base!A:T, RAW com datas e P em texto, INSERT_ROWS. Confira o intervalo devolvido e releia as linhas. Informe contagem de coletas, ocorrências, faltantes e resultados acima do limite. Sem acesso, entregue as linhas A:T separadas por TAB para colagem e informe que não gravou.
+
 ## 19. Formato da aba Base (20 colunas, de A a T)
 
-A primeira linha é o cabeçalho, e a ordem das colunas é fixa. Cada linha é **uma avaliação** de um item, num dia e turno.
+Para raspagem, siga a seção 18A. Para os demais monitoramentos, a primeira linha é o cabeçalho, e a ordem das colunas é fixa. Cada linha é **uma avaliação** de um item, num dia e turno.
 
 | Col. | Cabeçalho | O que vai | Formato | Obrigatório |
 |---|---|---|---|---|
